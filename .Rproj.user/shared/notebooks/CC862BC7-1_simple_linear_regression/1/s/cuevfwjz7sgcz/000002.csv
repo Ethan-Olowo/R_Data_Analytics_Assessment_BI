@@ -1,0 +1,16 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY29uZmludChzbHJfdGVzdCwgbGV2ZWwgPSAwLjk1KVxuYGBgIn0= -->
+
+```r
+confint(slr_test, level = 0.95)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+confint(slr_test, level = 0.95)
+```"
+"1","                      2.5 %   97.5 %
+(Intercept)        50.47731 54.03036
+purchase_frequency 19.20159 19.86965
+"

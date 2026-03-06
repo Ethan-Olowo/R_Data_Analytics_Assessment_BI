@@ -1,0 +1,10 @@
+"0","pacman::p_load(""lmtest"")"
+"0","dwtest(mlr_test)"
+"1","
+	Durbin-Watson test
+
+data:  mlr_test
+DW = 2.0071, p-value = 0.5061
+alternative hypothesis: true autocorrelation is greater than 0
+
+"

@@ -1,0 +1,31 @@
+{
+    "id": "39AACCAD",
+    "path": "~/Strathmore/4.1/BI/Labs/DataAnalytics/1_simple_linear_regression.Rmd",
+    "project_path": null,
+    "type": "r_markdown",
+    "hash": "2099943216",
+    "contents": "",
+    "dirty": false,
+    "created": 1750171828522.0,
+    "source_on_save": false,
+    "relative_order": 2,
+    "properties": {
+        "source_window_id": "",
+        "Source": "Source",
+        "rmdVisualMode": "false",
+        "rmdVisualWrapConfigured": "true",
+        "docOutlineVisible": "1",
+        "rmdVisualCollapsedChunks": "",
+        "rmdVisualModeLocation": "4647:6978.39990234375",
+        "cursorPosition": "142,6",
+        "scrollLine": "0"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1749115893,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1749115893,
+    "read_only": false,
+    "read_only_alternatives": []
+}

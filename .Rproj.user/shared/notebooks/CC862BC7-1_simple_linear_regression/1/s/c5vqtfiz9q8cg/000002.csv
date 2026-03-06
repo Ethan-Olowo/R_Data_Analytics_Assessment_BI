@@ -1,0 +1,16 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY292KGNsdl9kYXRhLCBtZXRob2QgPSBcInNwZWFybWFuXCIpXG5gYGAifQ== -->
+
+```r
+cov(clv_data, method = \"spearman\")
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+cov(clv_data, method = \"spearman\")
+```"
+"1","                        purchase_frequency customer_lifetime_value
+purchase_frequency                20409.91                20235.73
+customer_lifetime_value           20235.73                20874.99
+"

@@ -1,0 +1,5 @@
+"0","pacman::p_load(""e1071"")"
+"0","sapply(numeric_branch_orders, kurtosis, type = 2)"
+"1","  TotalRevenue NumberOfOrders  AvgOrderValue 
+      23.65609       16.18100       61.89566 
+"

@@ -1,0 +1,31 @@
+"1","
+Call:
+lm(formula = TotalRevenue ~ NumberOfOrders + AvgOrderValue + 
+    Month, data = branch_orders)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-14466   -372    245    620  37410 
+
+Coefficients:
+                 Estimate Std. Error t value Pr(>|t|)    
+(Intercept)    -6440.6576  8526.5305  -0.755    0.451    
+NumberOfOrders   364.5503     3.1878 114.359  < 2e-16 ***
+AvgOrderValue      3.1521     0.7419   4.249  2.9e-05 ***
+Month              0.2639     0.4390   0.601    0.548    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 3099 on 289 degrees of freedom
+Multiple R-squared:  0.9809,	Adjusted R-squared:  0.9807 
+F-statistic:  4936 on 3 and 289 DF,  p-value: < 2.2e-16
+
+
+ASSESSMENT OF THE LINEAR MODEL ASSUMPTIONS
+USING THE GLOBAL TEST ON 4 DEGREES-OF-FREEDOM:
+Level of Significance =  0.05 
+
+Call:
+ gvlma(x = mlr_test) 
+
+"

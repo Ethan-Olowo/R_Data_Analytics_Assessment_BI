@@ -1,0 +1,15 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuc2FwcGx5KGNsdl9kYXRhWyxdLCBzZClcbmBgYCJ9 -->
+
+```r
+sapply(clv_data[,], sd)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+sapply(clv_data[,], sd)
+```"
+"1","     purchase_frequency customer_lifetime_value 
+               2.036393               40.525498 
+"

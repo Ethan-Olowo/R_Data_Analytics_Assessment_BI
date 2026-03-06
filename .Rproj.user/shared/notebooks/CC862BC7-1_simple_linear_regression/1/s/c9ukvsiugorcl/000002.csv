@@ -1,0 +1,17 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFjbWFuOjpwX2xvYWQoXCJlMTA3MVwiKVxuc2FwcGx5KGNsdl9kYXRhWyxdLCBrdXJ0b3NpcywgdHlwZSA9IDIpXG5gYGAifQ== -->
+
+```r
+pacman::p_load(\"e1071\")
+sapply(clv_data[,], kurtosis, type = 2)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+pacman::p_load(\"e1071\")
+sapply(clv_data[,], kurtosis, type = 2)
+```"
+"1","     purchase_frequency customer_lifetime_value 
+             -0.1220038              -0.1484811 
+"

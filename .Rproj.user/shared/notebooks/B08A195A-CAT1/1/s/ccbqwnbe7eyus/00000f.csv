@@ -1,0 +1,3 @@
+"0","pacman::p_load(""gvlma"")"
+"0","gvlma_result <- gvlma(mlr_test)"
+"0","summary(gvlma_result)"

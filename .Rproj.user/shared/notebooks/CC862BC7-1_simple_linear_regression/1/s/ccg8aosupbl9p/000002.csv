@@ -1,0 +1,22 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY29yLnRlc3QoY2x2X2RhdGEkY3VzdG9tZXJfbGlmZXRpbWVfdmFsdWUsIGNsdl9kYXRhJHB1cmNoYXNlX2ZyZXF1ZW5jeSwgbWV0aG9kID0gXCJzcGVhcm1hblwiKVxuYGBgIn0= -->
+
+```r
+cor.test(clv_data$customer_lifetime_value, clv_data$purchase_frequency, method = \"spearman\")
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+cor.test(clv_data$customer_lifetime_value, clv_data$purchase_frequency, method = \"spearman\")
+```"
+"1","
+	Spearman's rank correlation rho
+
+data:  clv_data$customer_lifetime_value and clv_data$purchase_frequency
+S = 409190, p-value < 2.2e-16
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.9803588 
+"

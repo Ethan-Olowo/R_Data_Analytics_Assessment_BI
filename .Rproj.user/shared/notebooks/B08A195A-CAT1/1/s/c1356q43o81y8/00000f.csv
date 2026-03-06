@@ -1,0 +1,20 @@
+"0","if (!""pacman"" %in% installed.packages()[, ""Package""]) { "
+"2","G2;H2;Warning messagesh:
+1: In dir.create(target_dir) :
+  'C:\Users\ethan\OneDrive\Documents\Strathmore\4.1\BI\Labs\CAT1\CAT1_files\header-attrs-2.29' already exists
+2: In dir.create(target_dir) :
+  'C:\Users\ethan\OneDrive\Documents\Strathmore\4.1\BI\Labs\CAT1\CAT1_files\jquery-3.6.0' already exists
+3: In dir.create(target_dir) :
+  'C:\Users\ethan\OneDrive\Documents\Strathmore\4.1\BI\Labs\CAT1\CAT1_files\bootstrap-3.3.5' already exists
+4: In dir.create(target_dir) :
+  'C:\Users\ethan\OneDrive\Documents\Strathmore\4.1\BI\Labs\CAT1\CAT1_files\pagedtable-1.1' already exists
+5: In dir.create(target_dir) :
+  'C:\Users\ethan\OneDrive\Documents\Strathmore\4.1\BI\Labs\CAT1\CAT1_files\navigation-1.1' already exists
+6: In dir.create(target_dir) :
+  'C:\Users\ethan\OneDrive\Documents\Strathmore\4.1\BI\Labs\CAT1\CAT1_files\highlightjs-9.12.0' already exists
+g"
+"0","install.packages(""pacman"", dependencies = TRUE) "
+"0","library(""pacman"", character.only = TRUE) "
+"0","} "
+"0","pacman::p_load(""here"") "
+"0","knitr::opts_knit$set(root.dir = here::here()) "

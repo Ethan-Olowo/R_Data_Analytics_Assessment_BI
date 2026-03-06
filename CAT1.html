@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="152894" />
+
+<meta name="date" content="2025-06-19" />
+
+<title>CAT 1</title>
+
+<script src="CAT1_files/header-attrs-2.29/header-attrs.js"></script>
+<script src="CAT1_files/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="CAT1_files/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
+<script src="CAT1_files/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="CAT1_files/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="CAT1_files/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="CAT1_files/navigation-1.1/tabsets.js"></script>
+<link href="CAT1_files/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="CAT1_files/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">CAT 1</h1>
+<h4 class="author">152894</h4>
+<h4 class="date">2025-06-19</h4>
+
+</div>
+
+<div id="TOC">
+<ul>
+<li><a href="#load-data-set" id="toc-load-data-set"><span
+class="toc-section-number">1</span> Load Data Set</a></li>
+<li><a href="#initial-exploratory-data-analysis"
+id="toc-initial-exploratory-data-analysis"><span
+class="toc-section-number">2</span> Initial Exploratory Data
+Analysis</a>
+<ul>
+<li><a href="#measures-of-frequency"
+id="toc-measures-of-frequency"><span
+class="toc-section-number">2.1</span> Measures of Frequency</a></li>
+<li><a href="#measures-of-central-tendency"
+id="toc-measures-of-central-tendency"><span
+class="toc-section-number">2.2</span> Measures of Central
+Tendency</a></li>
+<li><a href="#measures-of-distribution"
+id="toc-measures-of-distribution"><span
+class="toc-section-number">2.3</span> Measures of Distribution</a>
+<ul>
+<li><a href="#standard-deviation" id="toc-standard-deviation"><span
+class="toc-section-number">2.3.1</span> Standard Deviation</a></li>
+<li><a href="#kurtosis" id="toc-kurtosis"><span
+class="toc-section-number">2.3.2</span> Kurtosis</a></li>
+<li><a href="#skewness" id="toc-skewness"><span
+class="toc-section-number">2.3.3</span> Skewness</a></li>
+</ul></li>
+<li><a href="#measures-of-relationship"
+id="toc-measures-of-relationship"><span
+class="toc-section-number">2.4</span> Measures of Relationship</a>
+<ul>
+<li><a href="#correlation" id="toc-correlation"><span
+class="toc-section-number">2.4.1</span> Correlation</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#statistical-test" id="toc-statistical-test"><span
+class="toc-section-number">3</span> Statistical Test</a>
+<ul>
+<li><a href="#total-revenue-vs-number-of-orders"
+id="toc-total-revenue-vs-number-of-orders"><span
+class="toc-section-number">3.1</span> Total Revenue vs Number of
+Orders</a></li>
+<li><a href="#total-revenue-vs-average-order-value"
+id="toc-total-revenue-vs-average-order-value"><span
+class="toc-section-number">3.2</span> Total Revenue vs Average Order
+Value</a></li>
+<li><a href="#total-revenue-vs-month"
+id="toc-total-revenue-vs-month"><span
+class="toc-section-number">3.3</span> Total Revenue vs Month</a></li>
+<li><a href="#overall-statistical-test"
+id="toc-overall-statistical-test"><span
+class="toc-section-number">3.4</span> Overall Statistical Test</a></li>
+</ul></li>
+<li><a href="#diagnostic-exploratory-data-analysis"
+id="toc-diagnostic-exploratory-data-analysis"><span
+class="toc-section-number">4</span> Diagnostic Exploratory Data
+Analysis</a>
+<ul>
+<li><a href="#test-of-linearity" id="toc-test-of-linearity"><span
+class="toc-section-number">4.1</span> Test of Linearity</a></li>
+<li><a href="#test-of-independence-of-errors"
+id="toc-test-of-independence-of-errors"><span
+class="toc-section-number">4.2</span> Test of Independence of
+Errors</a></li>
+</ul></li>
+<li><a href="#quantitative-validation-of-assumptions"
+id="toc-quantitative-validation-of-assumptions"><span
+class="toc-section-number">5</span> Quantitative Validation of
+Assumptions</a></li>
+<li><a href="#interpretation-of-the-results"
+id="toc-interpretation-of-the-results"><span
+class="toc-section-number">6</span> Interpretation of The results</a>
+<ul>
+<li><a href="#academic-statement" id="toc-academic-statement"><span
+class="toc-section-number">6.1</span> Academic Statement</a></li>
+<li><a href="#business-analysis" id="toc-business-analysis"><span
+class="toc-section-number">6.2</span> Business Analysis</a></li>
+<li><a href="#limitations" id="toc-limitations"><span
+class="toc-section-number">6.3</span> Limitations</a></li>
+</ul></li>
+</ul>
+</div>
+
+<pre class="r"><code>if (!&quot;pacman&quot; %in% installed.packages()[, &quot;Package&quot;]) { 
+install.packages(&quot;pacman&quot;, dependencies = TRUE) 
+library(&quot;pacman&quot;, character.only = TRUE) 
+} 
+pacman::p_load(&quot;here&quot;) 
+knitr::opts_knit$set(root.dir = here::here()) </code></pre>
+<div id="load-data-set" class="section level1" number="1">
+<h1><span class="header-section-number">1</span> Load Data Set</h1>
+<pre class="r"><code>pacman::p_load(&quot;readr&quot;) 
+branch_orders &lt;- read_csv(&quot;./data/branch_order_data.csv&quot;,
+                            col_types = cols(
+    Month = col_date(format = &quot;%Y-%m&quot;),
+    BranchCounty = col_factor(levels = c(&quot;Kisumu&quot;, &quot;Mombasa&quot;, &quot;Nairobi&quot;, &quot;Nakuru&quot;, &quot;Nyeri&quot;, &quot;Uasin Gishu&quot;)),
+    TotalRevenue = col_double(),
+    NumberOfOrders = col_integer(),
+    AvgOrderValue = col_double()
+  )
+)
+head(branch_orders)</code></pre>
+<pre><code>## # A tibble: 6 × 5
+##   Month      BranchCounty TotalRevenue NumberOfOrders AvgOrderValue
+##   &lt;date&gt;     &lt;fct&gt;               &lt;dbl&gt;          &lt;int&gt;         &lt;dbl&gt;
+## 1 2021-01-01 Nairobi              235.              2          117.
+## 2 2021-02-01 Nairobi             1179.              5          236.
+## 3 2021-03-01 Kisumu               269.              1          269.
+## 4 2021-03-01 Nairobi             2233.             11          203.
+## 5 2021-03-01 Nakuru               492.              2          246.
+## 6 2021-03-01 Nyeri                246.              1          123.</code></pre>
+</div>
+<div id="initial-exploratory-data-analysis" class="section level1"
+number="2">
+<h1><span class="header-section-number">2</span> Initial Exploratory
+Data Analysis</h1>
+<div id="measures-of-frequency" class="section level2" number="2.1">
+<h2><span class="header-section-number">2.1</span> Measures of
+Frequency</h2>
+<p><strong>Dimensions</strong></p>
+<pre class="r"><code>dim(branch_orders)</code></pre>
+<pre><code>## [1] 293   5</code></pre>
+<p><strong>Data Types</strong></p>
+<pre class="r"><code>sapply(branch_orders, class)</code></pre>
+<pre><code>##          Month   BranchCounty   TotalRevenue NumberOfOrders  AvgOrderValue 
+##         &quot;Date&quot;       &quot;factor&quot;      &quot;numeric&quot;      &quot;integer&quot;      &quot;numeric&quot;</code></pre>
+</div>
+<div id="measures-of-central-tendency" class="section level2"
+number="2.2">
+<h2><span class="header-section-number">2.2</span> Measures of Central
+Tendency</h2>
+<pre class="r"><code>summary(branch_orders)</code></pre>
+<pre><code>##      Month                 BranchCounty  TotalRevenue       NumberOfOrders  
+##  Min.   :2021-01-01   Kisumu     :46    Min.   :    16.84   Min.   :  1.00  
+##  1st Qu.:2022-05-01   Mombasa    :48    1st Qu.:  1039.57   1st Qu.:  4.00  
+##  Median :2023-05-01   Nairobi    :53    Median :  2950.40   Median :  8.00  
+##  Mean   :2023-04-28   Nakuru     :48    Mean   :  9982.73   Mean   : 27.93  
+##  3rd Qu.:2024-05-01   Nyeri      :49    3rd Qu.:  6795.30   3rd Qu.: 17.00  
+##  Max.   :2025-05-01   Uasin Gishu:49    Max.   :191877.70   Max.   :424.00  
+##  AvgOrderValue    
+##  Min.   :  16.84  
+##  1st Qu.: 245.94  
+##  Median : 317.60  
+##  Mean   : 349.46  
+##  3rd Qu.: 407.84  
+##  Max.   :3176.72</code></pre>
+</div>
+<div id="measures-of-distribution" class="section level2" number="2.3">
+<h2><span class="header-section-number">2.3</span> Measures of
+Distribution</h2>
+<p><strong>Separating Numeric Data</strong></p>
+<pre class="r"><code>numeric_branch_orders &lt;- branch_orders[,c(&quot;TotalRevenue&quot;, &quot;NumberOfOrders&quot;, &quot;AvgOrderValue&quot;)]</code></pre>
+<div id="standard-deviation" class="section level3" number="2.3.1">
+<h3><span class="header-section-number">2.3.1</span> Standard
+Deviation</h3>
+<pre class="r"><code>sapply(numeric_branch_orders[,], sd)</code></pre>
+<pre><code>##   TotalRevenue NumberOfOrders  AvgOrderValue 
+##    22285.08066       60.47374      244.64974</code></pre>
+</div>
+<div id="kurtosis" class="section level3" number="2.3.2">
+<h3><span class="header-section-number">2.3.2</span> Kurtosis</h3>
+<pre class="r"><code>pacman::p_load(&quot;e1071&quot;)
+sapply(numeric_branch_orders, kurtosis, type = 2)</code></pre>
+<pre><code>##   TotalRevenue NumberOfOrders  AvgOrderValue 
+##       23.65609       16.18100       61.89566</code></pre>
+</div>
+<div id="skewness" class="section level3" number="2.3.3">
+<h3><span class="header-section-number">2.3.3</span> Skewness</h3>
+<pre class="r"><code>sapply(numeric_branch_orders, skewness, type = 2)</code></pre>
+<pre><code>##   TotalRevenue NumberOfOrders  AvgOrderValue 
+##       4.389305       3.818523       5.974981</code></pre>
+</div>
+</div>
+<div id="measures-of-relationship" class="section level2" number="2.4">
+<h2><span class="header-section-number">2.4</span> Measures of
+Relationship</h2>
+<div id="correlation" class="section level3" number="2.4.1">
+<h3><span class="header-section-number">2.4.1</span> Correlation</h3>
+<pre class="r"><code>cor(numeric_branch_orders, method = &quot;spearman&quot;)</code></pre>
+<pre><code>##                TotalRevenue NumberOfOrders AvgOrderValue
+## TotalRevenue      1.0000000      0.9406825     0.4406132
+## NumberOfOrders    0.9406825      1.0000000     0.1595309
+## AvgOrderValue     0.4406132      0.1595309     1.0000000</code></pre>
+</div>
+</div>
+</div>
+<div id="statistical-test" class="section level1" number="3">
+<h1><span class="header-section-number">3</span> Statistical Test</h1>
+<div id="total-revenue-vs-number-of-orders" class="section level2"
+number="3.1">
+<h2><span class="header-section-number">3.1</span> Total Revenue vs
+Number of Orders</h2>
+<pre class="r"><code>slr_test &lt;- lm(TotalRevenue ~ NumberOfOrders, data = branch_orders)
+summary(slr_test)</code></pre>
+<pre><code>## 
+## Call:
+## lm(formula = TotalRevenue ~ NumberOfOrders, data = branch_orders)
+## 
+## Residuals:
+##    Min     1Q Median     3Q    Max 
+## -14555   -580    -25    799  37433 
+## 
+## Coefficients:
+##                Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept)    -203.763    205.057  -0.994    0.321    
+## NumberOfOrders  364.737      3.083 118.315   &lt;2e-16 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 
+## Residual standard error: 3186 on 291 degrees of freedom
+## Multiple R-squared:  0.9796, Adjusted R-squared:  0.9796 
+## F-statistic: 1.4e+04 on 1 and 291 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+<div id="total-revenue-vs-average-order-value" class="section level2"
+number="3.2">
+<h2><span class="header-section-number">3.2</span> Total Revenue vs
+Average Order Value</h2>
+<pre class="r"><code>slr_test &lt;- lm(TotalRevenue ~ AvgOrderValue , data = branch_orders)
+summary(slr_test)</code></pre>
+<pre><code>## 
+## Call:
+## lm(formula = TotalRevenue ~ AvgOrderValue, data = branch_orders)
+## 
+## Residuals:
+##    Min     1Q Median     3Q    Max 
+##  -9999  -8957  -7025  -3182 181892 
+## 
+## Coefficients:
+##                 Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept)   10017.0089  2276.6088   4.400 1.52e-05 ***
+## AvgOrderValue    -0.0981     5.3398  -0.018    0.985    
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 
+## Residual standard error: 22320 on 291 degrees of freedom
+## Multiple R-squared:  1.16e-06,   Adjusted R-squared:  -0.003435 
+## F-statistic: 0.0003375 on 1 and 291 DF,  p-value: 0.9854</code></pre>
+</div>
+<div id="total-revenue-vs-month" class="section level2" number="3.3">
+<h2><span class="header-section-number">3.3</span> Total Revenue vs
+Month</h2>
+<pre class="r"><code>slr_test &lt;- lm(TotalRevenue ~ Month , data = branch_orders)
+summary(slr_test)</code></pre>
+<pre><code>## 
+## Call:
+## lm(formula = TotalRevenue ~ Month, data = branch_orders)
+## 
+## Residuals:
+##    Min     1Q Median     3Q    Max 
+## -17771 -10806  -5462   1445 169292 
+## 
+## Coefficients:
+##               Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept) -3.248e+05  5.457e+04  -5.951 7.65e-09 ***
+## Month        1.719e+01  2.801e+00   6.135 2.77e-09 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 
+## Residual standard error: 21010 on 291 degrees of freedom
+## Multiple R-squared:  0.1145, Adjusted R-squared:  0.1115 
+## F-statistic: 37.64 on 1 and 291 DF,  p-value: 2.77e-09</code></pre>
+</div>
+<div id="overall-statistical-test" class="section level2" number="3.4">
+<h2><span class="header-section-number">3.4</span> Overall Statistical
+Test</h2>
+<pre class="r"><code>mlr_test &lt;- lm(TotalRevenue ~ NumberOfOrders+AvgOrderValue+Month , data = branch_orders)
+summary(mlr_test)</code></pre>
+<pre><code>## 
+## Call:
+## lm(formula = TotalRevenue ~ NumberOfOrders + AvgOrderValue + 
+##     Month, data = branch_orders)
+## 
+## Residuals:
+##    Min     1Q Median     3Q    Max 
+## -14466   -372    245    620  37410 
+## 
+## Coefficients:
+##                  Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept)    -6440.6576  8526.5305  -0.755    0.451    
+## NumberOfOrders   364.5503     3.1878 114.359  &lt; 2e-16 ***
+## AvgOrderValue      3.1521     0.7419   4.249  2.9e-05 ***
+## Month              0.2639     0.4390   0.601    0.548    
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 
+## Residual standard error: 3099 on 289 degrees of freedom
+## Multiple R-squared:  0.9809, Adjusted R-squared:  0.9807 
+## F-statistic:  4936 on 3 and 289 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<div id="diagnostic-exploratory-data-analysis" class="section level1"
+number="4">
+<h1><span class="header-section-number">4</span> Diagnostic Exploratory
+Data Analysis</h1>
+<div id="test-of-linearity" class="section level2" number="4.1">
+<h2><span class="header-section-number">4.1</span> Test of
+Linearity</h2>
+<pre class="r"><code>plot(mlr_test, which = 1)</code></pre>
+<p><img
+src="CAT1_files/figure-html/test_of_linearity-1.png" /><!-- --></p>
+</div>
+<div id="test-of-independence-of-errors" class="section level2"
+number="4.2">
+<h2><span class="header-section-number">4.2</span> Test of Independence
+of Errors</h2>
+<pre class="r"><code>pacman::p_load(&quot;lmtest&quot;)
+dwtest(mlr_test)</code></pre>
+<pre><code>## 
+##  Durbin-Watson test
+## 
+## data:  mlr_test
+## DW = 2.0071, p-value = 0.5061
+## alternative hypothesis: true autocorrelation is greater than 0</code></pre>
+</div>
+</div>
+<div id="quantitative-validation-of-assumptions" class="section level1"
+number="5">
+<h1><span class="header-section-number">5</span> Quantitative Validation
+of Assumptions</h1>
+<pre class="r"><code>pacman::p_load(&quot;car&quot;)
+vif(mlr_test)</code></pre>
+<pre><code>## NumberOfOrders  AvgOrderValue          Month 
+##       1.129655       1.001305       1.128298</code></pre>
+</div>
+<div id="interpretation-of-the-results" class="section level1"
+number="6">
+<h1><span class="header-section-number">6</span> Interpretation of The
+results</h1>
+<div id="academic-statement" class="section level2" number="6.1">
+<h2><span class="header-section-number">6.1</span> Academic
+Statement</h2>
+</div>
+<div id="business-analysis" class="section level2" number="6.2">
+<h2><span class="header-section-number">6.2</span> Business
+Analysis</h2>
+</div>
+<div id="limitations" class="section level2" number="6.3">
+<h2><span class="header-section-number">6.3</span> Limitations</h2>
+</div>
+</div>
+
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

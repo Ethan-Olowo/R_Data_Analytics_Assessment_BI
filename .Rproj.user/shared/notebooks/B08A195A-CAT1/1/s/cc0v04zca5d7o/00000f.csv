@@ -1,0 +1,4 @@
+"0","sapply(branch_orders, class)"
+"1","         Month   BranchCounty   TotalRevenue NumberOfOrders  AvgOrderValue 
+        ""Date""       ""factor""      ""numeric""      ""integer""      ""numeric"" 
+"

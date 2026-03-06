@@ -1,0 +1,27 @@
+"1","
+Call:
+lm(formula = customer_lifetime_value ~ purchase_frequency, data = clv_data)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-19.1176  -5.6169  -0.0491   5.6618  20.4837 
+
+Coefficients:
+                   Estimate Std. Error t value Pr(>|t|)    
+(Intercept)         52.2538     0.9042   57.79   <2e-16 ***
+purchase_frequency  19.5356     0.1700  114.91   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 7.734 on 498 degrees of freedom
+Multiple R-squared:  0.9637,	Adjusted R-squared:  0.9636 
+F-statistic: 1.32e+04 on 1 and 498 DF,  p-value: < 2.2e-16
+
+
+ASSESSMENT OF THE LINEAR MODEL ASSUMPTIONS
+USING THE GLOBAL TEST ON 4 DEGREES-OF-FREEDOM:
+Level of Significance =  0.05 
+
+Call:
+ gvlma(x = slr_test) 
+"

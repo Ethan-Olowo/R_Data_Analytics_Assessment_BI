@@ -1,0 +1,4 @@
+"0","sapply(numeric_branch_orders[,], sd)"
+"1","  TotalRevenue NumberOfOrders  AvgOrderValue 
+   22285.08066       60.47374      244.64974 
+"

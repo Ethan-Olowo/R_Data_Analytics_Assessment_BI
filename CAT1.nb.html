@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="152894" />
+
+<meta name="date" content="2025-06-20" />
+
+<title>CAT 1 Notebook</title>
+
+<script src="CAT1_files/header-attrs-2.29/header-attrs.js"></script>
+<script src="CAT1_files/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="CAT1_files/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
+<script src="CAT1_files/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="CAT1_files/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="CAT1_files/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<link href="CAT1_files/pagedtable-1.1/css/pagedtable.css" rel="stylesheet" />
+<script src="CAT1_files/pagedtable-1.1/js/pagedtable.js"></script>
+<script src="CAT1_files/navigation-1.1/tabsets.js"></script>
+<script src="CAT1_files/navigation-1.1/codefolding.js"></script>
+<script src="CAT1_files/navigation-1.1/sourceembed.js"></script>
+<link href="CAT1_files/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="CAT1_files/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+<style type="text/css">
+#rmd-source-code {
+  display: none;
+}
+</style>
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+<style type="text/css">
+.kable-table {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: auto;
+  padding-left: 8px;
+  padding-right: 8px;
+  margin-bottom: 20px;
+  max-height: 350px;
+}
+
+.kable-table table {
+  margin-bottom: 0px;
+}
+
+.kable-table table>thead>tr>th {
+  border: none;
+  border-bottom: 2px solid #dddddd;
+}
+
+.kable-table table>thead {
+  background-color: #fff;
+}
+</style>
+
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div id="header">
+
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+<li role="separator" class="divider"></li>
+<li><a id="rmd-download-source" href="#">Download Rmd</a></li>
+</ul>
+</div>
+
+
+
+<h1 class="title toc-ignore">CAT 1 Notebook</h1>
+<h4 class="author">152894</h4>
+<h4 class="date">2025-06-20</h4>
+
+</div>
+
+<div id="TOC">
+<ul>
+<li><a href="#load-data-set" id="toc-load-data-set"><span
+class="toc-section-number">1</span> Load Data Set</a></li>
+<li><a href="#initial-exploratory-data-analysis"
+id="toc-initial-exploratory-data-analysis"><span
+class="toc-section-number">2</span> Initial Exploratory Data
+Analysis</a>
+<ul>
+<li><a href="#measures-of-frequency"
+id="toc-measures-of-frequency"><span
+class="toc-section-number">2.1</span> Measures of Frequency</a></li>
+<li><a href="#measures-of-central-tendency"
+id="toc-measures-of-central-tendency"><span
+class="toc-section-number">2.2</span> Measures of Central
+Tendency</a></li>
+<li><a href="#measures-of-distribution"
+id="toc-measures-of-distribution"><span
+class="toc-section-number">2.3</span> Measures of Distribution</a>
+<ul>
+<li><a href="#standard-deviation" id="toc-standard-deviation"><span
+class="toc-section-number">2.3.1</span> Standard Deviation</a></li>
+<li><a href="#kurtosis" id="toc-kurtosis"><span
+class="toc-section-number">2.3.2</span> Kurtosis</a></li>
+<li><a href="#skewness" id="toc-skewness"><span
+class="toc-section-number">2.3.3</span> Skewness</a></li>
+</ul></li>
+<li><a href="#measures-of-relationship"
+id="toc-measures-of-relationship"><span
+class="toc-section-number">2.4</span> Measures of Relationship</a>
+<ul>
+<li><a href="#correlation" id="toc-correlation"><span
+class="toc-section-number">2.4.1</span> Correlation</a></li>
+</ul></li>
+<li><a href="#basic-visualizations" id="toc-basic-visualizations"><span
+class="toc-section-number">2.5</span> Basic Visualizations</a>
+<ul>
+<li><a href="#histogram" id="toc-histogram"><span
+class="toc-section-number">2.5.1</span> Histogram</a></li>
+<li><a href="#box-and-whisker-plot" id="toc-box-and-whisker-plot"><span
+class="toc-section-number">2.5.2</span> Box and Whisker Plot</a></li>
+<li><a href="#missing-map" id="toc-missing-map"><span
+class="toc-section-number">2.5.3</span> Missing Map</a></li>
+<li><a href="#correlation-plot" id="toc-correlation-plot"><span
+class="toc-section-number">2.5.4</span> Correlation Plot</a></li>
+<li><a href="#scatter-plots" id="toc-scatter-plots"><span
+class="toc-section-number">2.5.5</span> Scatter Plots</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#statistical-test" id="toc-statistical-test"><span
+class="toc-section-number">3</span> Statistical Test</a>
+<ul>
+<li><a href="#confidence-interval" id="toc-confidence-interval"><span
+class="toc-section-number">3.1</span> Confidence Interval</a></li>
+</ul></li>
+<li><a href="#diagnostic-exploratory-data-analysis"
+id="toc-diagnostic-exploratory-data-analysis"><span
+class="toc-section-number">4</span> Diagnostic Exploratory Data
+Analysis</a>
+<ul>
+<li><a href="#test-of-linearity" id="toc-test-of-linearity"><span
+class="toc-section-number">4.1</span> Test of Linearity</a></li>
+<li><a href="#test-of-independence-of-errors"
+id="toc-test-of-independence-of-errors"><span
+class="toc-section-number">4.2</span> Test of Independence of
+Errors</a></li>
+<li><a href="#test-of-normality" id="toc-test-of-normality"><span
+class="toc-section-number">4.3</span> Test of Normality</a></li>
+<li><a href="#test-of-homoscedasticity"
+id="toc-test-of-homoscedasticity"><span
+class="toc-section-number">4.4</span> Test of Homoscedasticity</a></li>
+<li><a href="#quantitative-validation-of-assumptions"
+id="toc-quantitative-validation-of-assumptions"><span
+class="toc-section-number">4.5</span> Quantitative Validation of
+Assumptions</a></li>
+<li><a href="#test-of-multicollinearity"
+id="toc-test-of-multicollinearity"><span
+class="toc-section-number">4.6</span> Test of Multicollinearity</a></li>
+</ul></li>
+<li><a href="#interpretation-of-the-results"
+id="toc-interpretation-of-the-results"><span
+class="toc-section-number">5</span> Interpretation of The Results</a>
+<ul>
+<li><a href="#academic-statement" id="toc-academic-statement"><span
+class="toc-section-number">5.1</span> Academic Statement</a></li>
+<li><a href="#business-analysis" id="toc-business-analysis"><span
+class="toc-section-number">5.2</span> Business Analysis</a></li>
+<li><a href="#limitations" id="toc-limitations"><span
+class="toc-section-number">5.3</span> Limitations</a></li>
+</ul></li>
+</ul>
+</div>
+
+<!-- rnb-text-begin -->
+<p><strong>Installing Packages</strong></p>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVhV1lnS0NGY0luQmhZMjFoYmx3aUlDVnBiaVVnYVc1emRHRnNiR1ZrTG5CaFkydGhaMlZ6S0NsYkxDQmNJbEJoWTJ0aFoyVmNJbDBwSUhzZ1hHNXBibk4wWVd4c0xuQmhZMnRoWjJWektGd2ljR0ZqYldGdVhDSXNJR1JsY0dWdVpHVnVZMmxsY3lBOUlGUlNWVVVwSUZ4dWJHbGljbUZ5ZVNoY0luQmhZMjFoYmx3aUxDQmphR0Z5WVdOMFpYSXViMjVzZVNBOUlGUlNWVVVwSUZ4dWZTQmNibkJoWTIxaGJqbzZjRjlzYjJGa0tGd2lhR1Z5WlZ3aUtTQmNibXR1YVhSeU9qcHZjSFJ6WDJ0dWFYUWtjMlYwS0hKdmIzUXVaR2x5SUQwZ2FHVnlaVG82YUdWeVpTZ3BLU0JjYm1CZ1lDSjkgLS0+XG5cbmBgYHJcbmlmICghXCJwYWNtYW5cIiAlaW4lIGluc3RhbGxlZC5wYWNrYWdlcygpWywgXCJQYWNrYWdlXCJdKSB7IFxuaW5zdGFsbC5wYWNrYWdlcyhcInBhY21hblwiLCBkZXBlbmRlbmNpZXMgPSBUUlVFKSBcbmxpYnJhcnkoXCJwYWNtYW5cIiwgY2hhcmFjdGVyLm9ubHkgPSBUUlVFKSBcbn0gXG5wYWNtYW46OnBfbG9hZChcImhlcmVcIikgXG5rbml0cjo6b3B0c19rbml0JHNldChyb290LmRpciA9IGhlcmU6OmhlcmUoKSkgXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuaWYgKCFcInBhY21hblwiICVpbiUgaW5zdGFsbGVkLnBhY2thZ2VzKClbLCBcIlBhY2thZ2VcIl0pIHsgXG5pbnN0YWxsLnBhY2thZ2VzKFwicGFjbWFuXCIsIGRlcGVuZGVuY2llcyA9IFRSVUUpIFxubGlicmFyeShcInBhY21hblwiLCBjaGFyYWN0ZXIub25seSA9IFRSVUUpIFxufSBcbnBhY21hbjo6cF9sb2FkKFwiaGVyZVwiKSBcbmtuaXRyOjpvcHRzX2tuaXQkc2V0KHJvb3QuZGlyID0gaGVyZTo6aGVyZSgpKSBcbmBgYCJ9 -->
+<pre class="r"><code>if (!&quot;pacman&quot; %in% installed.packages()[, &quot;Package&quot;]) { 
+install.packages(&quot;pacman&quot;, dependencies = TRUE) 
+library(&quot;pacman&quot;, character.only = TRUE) 
+} 
+pacman::p_load(&quot;here&quot;) 
+knitr::opts_knit$set(root.dir = here::here()) </code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+<div id="load-data-set" class="section level1" number="1">
+<h1><span class="header-section-number">1</span> Load Data Set</h1>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR0ZqYldGdU9qcHdYMnh2WVdRb1hDSnlaV0ZrY2x3aUtTQmNibUp5WVc1amFGOXZjbVJsY25NZ1BDMGdjbVZoWkY5amMzWW9YQ0l1TDJSaGRHRXZZbkpoYm1Ob1gyOXlaR1Z5WDJSaGRHRXVZM04yWENJc1hHNGdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdZMjlzWDNSNWNHVnpJRDBnWTI5c2N5aGNiaUFnSUNCTmIyNTBhQ0E5SUdOdmJGOWtZWFJsS0dadmNtMWhkQ0E5SUZ3aUpWa3RKVzFjSWlrc1hHNGdJQ0FnUW5KaGJtTm9RMjkxYm5SNUlEMGdZMjlzWDJaaFkzUnZjaWhzWlhabGJITWdQU0JqS0Z3aVMybHpkVzExWENJc0lGd2lUVzl0WW1GellWd2lMQ0JjSWs1aGFYSnZZbWxjSWl3Z1hDSk9ZV3QxY25WY0lpd2dYQ0pPZVdWeWFWd2lMQ0JjSWxWaGMybHVJRWRwYzJoMVhDSXBLU3hjYmlBZ0lDQlViM1JoYkZKbGRtVnVkV1VnUFNCamIyeGZaRzkxWW14bEtDa3NYRzRnSUNBZ1RuVnRZbVZ5VDJaUGNtUmxjbk1nUFNCamIyeGZhVzUwWldkbGNpZ3BMRnh1SUNBZ0lFRjJaMDl5WkdWeVZtRnNkV1VnUFNCamIyeGZaRzkxWW14bEtDbGNiaUFnS1Z4dUtWeHVhR1ZoWkNoaWNtRnVZMmhmYjNKa1pYSnpLVnh1WUdCZ0luMD0gLS0+XG5cbmBgYHJcbnBhY21hbjo6cF9sb2FkKFwicmVhZHJcIikgXG5icmFuY2hfb3JkZXJzIDwtIHJlYWRfY3N2KFwiLi9kYXRhL2JyYW5jaF9vcmRlcl9kYXRhLmNzdlwiLFxuICAgICAgICAgICAgICAgICAgICAgICAgICAgIGNvbF90eXBlcyA9IGNvbHMoXG4gICAgTW9udGggPSBjb2xfZGF0ZShmb3JtYXQgPSBcIiVZLSVtXCIpLFxuICAgIEJyYW5jaENvdW50eSA9IGNvbF9mYWN0b3IobGV2ZWxzID0gYyhcIktpc3VtdVwiLCBcIk1vbWJhc2FcIiwgXCJOYWlyb2JpXCIsIFwiTmFrdXJ1XCIsIFwiTnllcmlcIiwgXCJVYXNpbiBHaXNodVwiKSksXG4gICAgVG90YWxSZXZlbnVlID0gY29sX2RvdWJsZSgpLFxuICAgIE51bWJlck9mT3JkZXJzID0gY29sX2ludGVnZXIoKSxcbiAgICBBdmdPcmRlclZhbHVlID0gY29sX2RvdWJsZSgpXG4gIClcbilcbmhlYWQoYnJhbmNoX29yZGVycylcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFjbWFuOjpwX2xvYWQoXCJyZWFkclwiKSBcbmJyYW5jaF9vcmRlcnMgPC0gcmVhZF9jc3YoXCIuL2RhdGEvYnJhbmNoX29yZGVyX2RhdGEuY3N2XCIsXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgY29sX3R5cGVzID0gY29scyhcbiAgICBNb250aCA9IGNvbF9kYXRlKGZvcm1hdCA9IFwiJVktJW1cIiksXG4gICAgQnJhbmNoQ291bnR5ID0gY29sX2ZhY3RvcihsZXZlbHMgPSBjKFwiS2lzdW11XCIsIFwiTW9tYmFzYVwiLCBcIk5haXJvYmlcIiwgXCJOYWt1cnVcIiwgXCJOeWVyaVwiLCBcIlVhc2luIEdpc2h1XCIpKSxcbiAgICBUb3RhbFJldmVudWUgPSBjb2xfZG91YmxlKCksXG4gICAgTnVtYmVyT2ZPcmRlcnMgPSBjb2xfaW50ZWdlcigpLFxuICAgIEF2Z09yZGVyVmFsdWUgPSBjb2xfZG91YmxlKClcbiAgKVxuKVxuaGVhZChicmFuY2hfb3JkZXJzKVxuYGBgIn0= -->
+<pre class="r"><code>pacman::p_load(&quot;readr&quot;) 
+branch_orders &lt;- read_csv(&quot;./data/branch_order_data.csv&quot;,
+                            col_types = cols(
+    Month = col_date(format = &quot;%Y-%m&quot;),
+    BranchCounty = col_factor(levels = c(&quot;Kisumu&quot;, &quot;Mombasa&quot;, &quot;Nairobi&quot;, &quot;Nakuru&quot;, &quot;Nyeri&quot;, &quot;Uasin Gishu&quot;)),
+    TotalRevenue = col_double(),
+    NumberOfOrders = col_integer(),
+    AvgOrderValue = col_double()
+  )
+)
+head(branch_orders)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1mcmFtZS1iZWdpbiBleUp0WlhSaFpHRjBZU0k2ZXlKamJHRnpjMlZ6SWpwYkluUmliRjlrWmlJc0luUmliQ0lzSW1SaGRHRXVabkpoYldVaVhTd2libkp2ZHlJNk5pd2libU52YkNJNk5Td2ljM1Z0YldGeWVTSTZleUpCSUhScFltSnNaU0k2V3lJMklNT1hJRFVpWFgxOUxDSnlaR1lpT2lKSU5ITkpRVUZCUVVGQlFVRkNiakZUZDFjMFZFMVNSREZpYm1Nek1uQlNWVk5RVVVRclFVVnBiMVkxTmxGVGVUQnZiMlpUVmt0d1lXeEJkRVo2YzFwS1JFWTFOMkVyT0cxR1ExRkZXakkxU1daQlJHbDRTVlppY2pSb2RubEpWWHAyT0Vkb1dWSjROM0Z0VVd4UFMzaHVOVzV1T0ZwMVluUnVUM296WkRseU9VNXBSbXRuTUZGNGJsQkJVa1Z3SzJSUWNtMHpVekJuVlZGb1ExRnBTMVJYZG05aWNrOHZXVmMzUW1KWlNrcDJablE1YTJ0dEt5OHJaRkJpYUdZeU1rUk5UVFJHVGxGaFl6SjVkR2QwUlRoeVFuWlpZV2x1VW5OclYxWnlOMmQxT0dwV2QxUmhNbE5LV1VaTmJXdERNVUk1U2tOaWRYRm9PVEZFY0ZONFdVRmhhVzFIVUdOeE1FZElTRTQzT1VaWGRFMVVablZZVkV0T1ZqVjBiakZJUWpVNU5FTmlVMlV6Y1dodmRFY3pPRzFKTlhCWVUzSnVVR2sxUTI0MlZIQTFVRXczTHl0aGFpczBlVTF5TlRjMFVIWXlNaXQ2VEhobVltSTRSRXd6ZGpGM1ZtdzJWazVuUmxOalpVeFJWR0pwWTJWT1VFaDNVVE4yWXpnNVlucE5WRWgyWXpobVltNXFOU3RpWm1rMll6VldTbW96ZGs5bVMzVjVlVFZ3ZDFaRGIwZE5SV3BLWVhWS1JESTBPVEZzVkcxcmVqRldlU3R2VTNOV1RsWlZXRVZEU1hOMVlXVlhlWEpXZUdORWNHODVTSGd6Y2tsMFVFWnZOVGxHTUhaQlUyVlZVVWR3TmpoV1ZISlhXbVJpVFVKUFJ6YzJTRmszUmxrdlVHMUljblV3YUhKWGFETndUMGRLTUROaFRuSnhXRXRwYVhOS1drdElaSHBNVkhoUFRrRk9TVUpYUzBSc09WbFRhM1owVWxFeFYyWk9USGRXZURsMmJFaE1ZM1ZQTlRSUU1XNTRMMWRhUjA5RmJVdEhPRXhyYlVWMlZVeG9XakIzUVZGMVVHTnpia05yWTBOaVVYZGtXVEUxY2xKeVdHdFZUbW96VFVkU1ZGWkNLMnRZUTNKYVRGUlhXRVpsYjBaeFQyeFhPVzFqYUd0cGRVSnBUblpQTmpjNWVHcHBTVW81WjAxQlFVRTlQU0o5IC0tPlxuXG48ZGl2IGRhdGEtcGFnZWR0YWJsZT1cImZhbHNlXCI+XG4gIDxzY3JpcHQgZGF0YS1wYWdlZHRhYmxlLXNvdXJjZSB0eXBlPVwiYXBwbGljYXRpb24vanNvblwiPlxue1wiY29sdW1uc1wiOlt7XCJsYWJlbFwiOltcIk1vbnRoXCJdLFwibmFtZVwiOlsxXSxcInR5cGVcIjpbXCJkYXRlXCJdLFwiYWxpZ25cIjpbXCJyaWdodFwiXX0se1wibGFiZWxcIjpbXCJCcmFuY2hDb3VudHlcIl0sXCJuYW1lXCI6WzJdLFwidHlwZVwiOltcImZjdHJcIl0sXCJhbGlnblwiOltcImxlZnRcIl19LHtcImxhYmVsXCI6W1wiVG90YWxSZXZlbnVlXCJdLFwibmFtZVwiOlszXSxcInR5cGVcIjpbXCJkYmxcIl0sXCJhbGlnblwiOltcInJpZ2h0XCJdfSx7XCJsYWJlbFwiOltcIk51bWJlck9mT3JkZXJzXCJdLFwibmFtZVwiOls0XSxcInR5cGVcIjpbXCJpbnRcIl0sXCJhbGlnblwiOltcInJpZ2h0XCJdfSx7XCJsYWJlbFwiOltcIkF2Z09yZGVyVmFsdWVcIl0sXCJuYW1lXCI6WzVdLFwidHlwZVwiOltcImRibFwiXSxcImFsaWduXCI6W1wicmlnaHRcIl19XSxcImRhdGFcIjpbe1wiMVwiOlwiMjAyMS0wMS0wMVwiLFwiMlwiOlwiTmFpcm9iaVwiLFwiM1wiOlwiMjM0Ljc1XCIsXCI0XCI6XCIyXCIsXCI1XCI6XCIxMTcuMzc1MFwifSx7XCIxXCI6XCIyMDIxLTAyLTAxXCIsXCIyXCI6XCJOYWlyb2JpXCIsXCIzXCI6XCIxMTc4LjY2XCIsXCI0XCI6XCI1XCIsXCI1XCI6XCIyMzUuNzMyMFwifSx7XCIxXCI6XCIyMDIxLTAzLTAxXCIsXCIyXCI6XCJLaXN1bXVcIixcIjNcIjpcIjI2OS4xOFwiLFwiNFwiOlwiMVwiLFwiNVwiOlwiMjY5LjE4MDBcIn0se1wiMVwiOlwiMjAyMS0wMy0wMVwiLFwiMlwiOlwiTmFpcm9iaVwiLFwiM1wiOlwiMjIzMi41NFwiLFwiNFwiOlwiMTFcIixcIjVcIjpcIjIwMi45NTgyXCJ9LHtcIjFcIjpcIjIwMjEtMDMtMDFcIixcIjJcIjpcIk5ha3VydVwiLFwiM1wiOlwiNDkxLjg4XCIsXCI0XCI6XCIyXCIsXCI1XCI6XCIyNDUuOTQwMFwifSx7XCIxXCI6XCIyMDIxLTAzLTAxXCIsXCIyXCI6XCJOeWVyaVwiLFwiM1wiOlwiMjQ1LjY3XCIsXCI0XCI6XCIxXCIsXCI1XCI6XCIxMjIuODM1MFwifV0sXCJvcHRpb25zXCI6e1wiY29sdW1uc1wiOntcIm1pblwiOnt9LFwibWF4XCI6WzEwXSxcInRvdGFsXCI6WzVdfSxcInJvd3NcIjp7XCJtaW5cIjpbMTBdLFwibWF4XCI6WzEwXSxcInRvdGFsXCI6WzZdfSxcInBhZ2VzXCI6e319fVxuICA8XC9zY3JpcHQ+XG48XC9kaXY+XG5cbjwhLS0gcm5iLWZyYW1lLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-frame-begin eyJtZXRhZGF0YSI6eyJjbGFzc2VzIjpbInRibF9kZiIsInRibCIsImRhdGEuZnJhbWUiXSwibnJvdyI6NiwibmNvbCI6NSwic3VtbWFyeSI6eyJBIHRpYmJsZSI6WyI2IMOXIDUiXX19LCJyZGYiOiJINHNJQUFBQUFBQUFCbjFTd1c0VE1SRDFibmMzMnBSVVNQUUQrQUVpb1Y1NlFTeTBvb2ZTVktwYWxBdEZ6c1pKREY1N2ErOG1GQ1FFWjI1SWZBRGl4SVZicjRodnlJVXp2OEdoWVJ4N3FtUWxPS3huNW5uOFp1YnRuT3ozZDlyOU5pRmtnMFF4blBBUkVwK2RQcm0zUzBnVVFoQ1FpS1RXdm9ick8vWVc3QmJZSkp2ZnQ5a2ttKy8rZFBiaGYyMkRNTTRGTlFhYzJ5dGd0RThyQnZZYWluUnNrV1ZyN2d1OGpWd1RhMlNKWUZNbWtDMUI5SkNidXFoOTFEcFN4WUFhaW1HUGNxMEdISE43OUZXdE1UZnVYVEtOVjV0bjFIQjU5NENiU2UzcWhvdEczOG1JNXBYU3JuUGk1Q242VHA1UEw3Lythais0eU1yNTc0UHYyMit6THhmYmI4REwzdjF3Vmw2Vk5nRlNjZUxRVGJpY2VOUEh3UTN2Yzg5YnpNVEh2YzhmYm5qNStiZmk2YzVWSmozdk9mS3V5eTVwd1ZDb0dNRWpKYXVKRDI0OTFsVG1rejFWeStvU3NWTlZVWEVDSXN1YWVXeXJWeGNEcG85SHgzckl0UEZvNTlGMHZBU2VVUUdwNjhWVHJXWmRiTUJPRzc2SFk3RlkvUG1IcnUwaHJXaDNwT0dKMDNhTnJxWEtpaXNKWktIZHpMVHhPTkFOSUJXS0RsOVlTa3Z0UlExV2ZOTHdWeDl2bEhMY3VPNTRQMW54L1daR09FbUtHOExrbUV2VUxoWjB3QVF1UGNzbkNrY0NiUXdkWTE1clJyWGtVTmozTUdSVFZCK2tYQ3JaTFRXWEZlb0ZxT2xXOW1jaGtpdUJpTnZPNjc5eGppSUo5Z01BQUE9PSJ9 -->
+<div data-pagedtable="false">
+<script data-pagedtable-source type="application/json">
+{"columns":[{"label":["Month"],"name":[1],"type":["date"],"align":["right"]},{"label":["BranchCounty"],"name":[2],"type":["fctr"],"align":["left"]},{"label":["TotalRevenue"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["NumberOfOrders"],"name":[4],"type":["int"],"align":["right"]},{"label":["AvgOrderValue"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"2021-01-01","2":"Nairobi","3":"234.75","4":"2","5":"117.3750"},{"1":"2021-02-01","2":"Nairobi","3":"1178.66","4":"5","5":"235.7320"},{"1":"2021-03-01","2":"Kisumu","3":"269.18","4":"1","5":"269.1800"},{"1":"2021-03-01","2":"Nairobi","3":"2232.54","4":"11","5":"202.9582"},{"1":"2021-03-01","2":"Nakuru","3":"491.88","4":"2","5":"245.9400"},{"1":"2021-03-01","2":"Nyeri","3":"245.67","4":"1","5":"122.8350"}],"options":{"columns":{"min":{},"max":[10],"total":[5]},"rows":{"min":[10],"max":[10],"total":[6]},"pages":{}}}
+  </script>
+</div>
+<!-- rnb-frame-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+<div id="initial-exploratory-data-analysis" class="section level1"
+number="2">
+<h1><span class="header-section-number">2</span> Initial Exploratory
+Data Analysis</h1>
+<div id="measures-of-frequency" class="section level2" number="2.1">
+<h2><span class="header-section-number">2.1</span> Measures of
+Frequency</h2>
+<p><strong>Dimensions</strong></p>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVaR2x0S0dKeVlXNWphRjl2Y21SbGNuTXBYRzVnWUdBaWZRPT0gLS0+XG5cbmBgYHJcbmRpbShicmFuY2hfb3JkZXJzKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuZGltKGJyYW5jaF9vcmRlcnMpXG5gYGAifQ== -->
+<pre class="r"><code>dim(branch_orders)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiWzFdIDI5MyAgIDVcbiJ9 -->
+<pre><code>[1] 293   5</code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+<p><strong>Data Types</strong></p>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjMkZ3Y0d4NUtHSnlZVzVqYUY5dmNtUmxjbk1zSUdOc1lYTnpLVnh1WUdCZ0luMD0gLS0+XG5cbmBgYHJcbnNhcHBseShicmFuY2hfb3JkZXJzLCBjbGFzcylcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuc2FwcGx5KGJyYW5jaF9vcmRlcnMsIGNsYXNzKVxuYGBgIn0= -->
+<pre class="r"><code>sapply(branch_orders, class)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiICAgICAgICAgTW9udGggICBCcmFuY2hDb3VudHkgICBUb3RhbFJldmVudWUgTnVtYmVyT2ZPcmRlcnMgIEF2Z09yZGVyVmFsdWUgXG4gICAgICAgIFwiRGF0ZVwiICAgICAgIFwiZmFjdG9yXCIgICAgICBcIm51bWVyaWNcIiAgICAgIFwiaW50ZWdlclwiICAgICAgXCJudW1lcmljXCIgXG4ifQ== -->
+<pre><code>         Month   BranchCounty   TotalRevenue NumberOfOrders  AvgOrderValue 
+        &quot;Date&quot;       &quot;factor&quot;      &quot;numeric&quot;      &quot;integer&quot;      &quot;numeric&quot; </code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+<div id="measures-of-central-tendency" class="section level2"
+number="2.2">
+<h2><span class="header-section-number">2.2</span> Measures of Central
+Tendency</h2>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjM1Z0YldGeWVTaGljbUZ1WTJoZmIzSmtaWEp6S1Z4dVlHQmdJbjA9IC0tPlxuXG5gYGByXG5zdW1tYXJ5KGJyYW5jaF9vcmRlcnMpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuc3VtbWFyeShicmFuY2hfb3JkZXJzKVxuYGBgIn0= -->
+<pre class="r"><code>summary(branch_orders)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiICAgICBNb250aCAgICAgICAgICAgICAgICAgQnJhbmNoQ291bnR5ICBUb3RhbFJldmVudWUgICAgICAgTnVtYmVyT2ZPcmRlcnMgIFxuIE1pbi4gICA6MjAyMS0wMS0wMSAgIEtpc3VtdSAgICAgOjQ2ICAgIE1pbi4gICA6ICAgIDE2Ljg0ICAgTWluLiAgIDogIDEuMDAgIFxuIDFzdCBRdS46MjAyMi0wNS0wMSAgIE1vbWJhc2EgICAgOjQ4ICAgIDFzdCBRdS46ICAxMDM5LjU3ICAgMXN0IFF1LjogIDQuMDAgIFxuIE1lZGlhbiA6MjAyMy0wNS0wMSAgIE5haXJvYmkgICAgOjUzICAgIE1lZGlhbiA6ICAyOTUwLjQwICAgTWVkaWFuIDogIDguMDAgIFxuIE1lYW4gICA6MjAyMy0wNC0yOCAgIE5ha3VydSAgICAgOjQ4ICAgIE1lYW4gICA6ICA5OTgyLjczICAgTWVhbiAgIDogMjcuOTMgIFxuIDNyZCBRdS46MjAyNC0wNS0wMSAgIE55ZXJpICAgICAgOjQ5ICAgIDNyZCBRdS46ICA2Nzk1LjMwICAgM3JkIFF1LjogMTcuMDAgIFxuIE1heC4gICA6MjAyNS0wNS0wMSAgIFVhc2luIEdpc2h1OjQ5ICAgIE1heC4gICA6MTkxODc3LjcwICAgTWF4LiAgIDo0MjQuMDAgIFxuIEF2Z09yZGVyVmFsdWUgICAgXG4gTWluLiAgIDogIDE2Ljg0ICBcbiAxc3QgUXUuOiAyNDUuOTQgIFxuIE1lZGlhbiA6IDMxNy42MCAgXG4gTWVhbiAgIDogMzQ5LjQ2ICBcbiAzcmQgUXUuOiA0MDcuODQgIFxuIE1heC4gICA6MzE3Ni43MiAgXG4ifQ== -->
+<pre><code>     Month                 BranchCounty  TotalRevenue       NumberOfOrders  
+ Min.   :2021-01-01   Kisumu     :46    Min.   :    16.84   Min.   :  1.00  
+ 1st Qu.:2022-05-01   Mombasa    :48    1st Qu.:  1039.57   1st Qu.:  4.00  
+ Median :2023-05-01   Nairobi    :53    Median :  2950.40   Median :  8.00  
+ Mean   :2023-04-28   Nakuru     :48    Mean   :  9982.73   Mean   : 27.93  
+ 3rd Qu.:2024-05-01   Nyeri      :49    3rd Qu.:  6795.30   3rd Qu.: 17.00  
+ Max.   :2025-05-01   Uasin Gishu:49    Max.   :191877.70   Max.   :424.00  
+ AvgOrderValue    
+ Min.   :  16.84  
+ 1st Qu.: 245.94  
+ Median : 317.60  
+ Mean   : 349.46  
+ 3rd Qu.: 407.84  
+ Max.   :3176.72  </code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+<div id="measures-of-distribution" class="section level2" number="2.3">
+<h2><span class="header-section-number">2.3</span> Measures of
+Distribution</h2>
+<p><strong>Separating Numeric Data</strong></p>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHViblZ0WlhKcFkxOWljbUZ1WTJoZmIzSmtaWEp6SUR3dElHSnlZVzVqYUY5dmNtUmxjbk5iTEdNb1hDSlViM1JoYkZKbGRtVnVkV1ZjSWl3Z1hDSk9kVzFpWlhKUFprOXlaR1Z5YzF3aUxDQmNJa0YyWjA5eVpHVnlWbUZzZFdWY0lpbGRYRzVnWUdBaWZRPT0gLS0+XG5cbmBgYHJcbm51bWVyaWNfYnJhbmNoX29yZGVycyA8LSBicmFuY2hfb3JkZXJzWyxjKFwiVG90YWxSZXZlbnVlXCIsIFwiTnVtYmVyT2ZPcmRlcnNcIiwgXCJBdmdPcmRlclZhbHVlXCIpXVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubnVtZXJpY19icmFuY2hfb3JkZXJzIDwtIGJyYW5jaF9vcmRlcnNbLGMoXCJUb3RhbFJldmVudWVcIiwgXCJOdW1iZXJPZk9yZGVyc1wiLCBcIkF2Z09yZGVyVmFsdWVcIildXG5gYGAifQ== -->
+<pre class="r"><code>numeric_branch_orders &lt;- branch_orders[,c(&quot;TotalRevenue&quot;, &quot;NumberOfOrders&quot;, &quot;AvgOrderValue&quot;)]</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+<div id="standard-deviation" class="section level3" number="2.3.1">
+<h3><span class="header-section-number">2.3.1</span> Standard
+Deviation</h3>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjMkZ3Y0d4NUtHNTFiV1Z5YVdOZlluSmhibU5vWDI5eVpHVnljMXNzWFN3Z2MyUXBYRzVnWUdBaWZRPT0gLS0+XG5cbmBgYHJcbnNhcHBseShudW1lcmljX2JyYW5jaF9vcmRlcnNbLF0sIHNkKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuc2FwcGx5KG51bWVyaWNfYnJhbmNoX29yZGVyc1ssXSwgc2QpXG5gYGAifQ== -->
+<pre class="r"><code>sapply(numeric_branch_orders[,], sd)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiICBUb3RhbFJldmVudWUgTnVtYmVyT2ZPcmRlcnMgIEF2Z09yZGVyVmFsdWUgXG4gICAyMjI4NS4wODA2NiAgICAgICA2MC40NzM3NCAgICAgIDI0NC42NDk3NCBcbiJ9 -->
+<pre><code>  TotalRevenue NumberOfOrders  AvgOrderValue 
+   22285.08066       60.47374      244.64974 </code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+<div id="kurtosis" class="section level3" number="2.3.2">
+<h3><span class="header-section-number">2.3.2</span> Kurtosis</h3>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR0ZqYldGdU9qcHdYMnh2WVdRb1hDSmxNVEEzTVZ3aUtWeHVjMkZ3Y0d4NUtHNTFiV1Z5YVdOZlluSmhibU5vWDI5eVpHVnljeXdnYTNWeWRHOXphWE1zSUhSNWNHVWdQU0F5S1Z4dVlHQmdJbjA9IC0tPlxuXG5gYGByXG5wYWNtYW46OnBfbG9hZChcImUxMDcxXCIpXG5zYXBwbHkobnVtZXJpY19icmFuY2hfb3JkZXJzLCBrdXJ0b3NpcywgdHlwZSA9IDIpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFjbWFuOjpwX2xvYWQoXCJlMTA3MVwiKVxuc2FwcGx5KG51bWVyaWNfYnJhbmNoX29yZGVycywga3VydG9zaXMsIHR5cGUgPSAyKVxuYGBgIn0= -->
+<pre class="r"><code>pacman::p_load(&quot;e1071&quot;)
+sapply(numeric_branch_orders, kurtosis, type = 2)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiICBUb3RhbFJldmVudWUgTnVtYmVyT2ZPcmRlcnMgIEF2Z09yZGVyVmFsdWUgXG4gICAgICAyMy42NTYwOSAgICAgICAxNi4xODEwMCAgICAgICA2MS44OTU2NiBcbiJ9 -->
+<pre><code>  TotalRevenue NumberOfOrders  AvgOrderValue 
+      23.65609       16.18100       61.89566 </code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+<div id="skewness" class="section level3" number="2.3.3">
+<h3><span class="header-section-number">2.3.3</span> Skewness</h3>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjMkZ3Y0d4NUtHNTFiV1Z5YVdOZlluSmhibU5vWDI5eVpHVnljeXdnYzJ0bGQyNWxjM01zSUhSNWNHVWdQU0F5S1Z4dVlHQmdJbjA9IC0tPlxuXG5gYGByXG5zYXBwbHkobnVtZXJpY19icmFuY2hfb3JkZXJzLCBza2V3bmVzcywgdHlwZSA9IDIpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuc2FwcGx5KG51bWVyaWNfYnJhbmNoX29yZGVycywgc2tld25lc3MsIHR5cGUgPSAyKVxuYGBgIn0= -->
+<pre class="r"><code>sapply(numeric_branch_orders, skewness, type = 2)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiICBUb3RhbFJldmVudWUgTnVtYmVyT2ZPcmRlcnMgIEF2Z09yZGVyVmFsdWUgXG4gICAgICA0LjM4OTMwNSAgICAgICAzLjgxODUyMyAgICAgICA1Ljk3NDk4MSBcbiJ9 -->
+<pre><code>  TotalRevenue NumberOfOrders  AvgOrderValue 
+      4.389305       3.818523       5.974981 </code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+</div>
+<div id="measures-of-relationship" class="section level2" number="2.4">
+<h2><span class="header-section-number">2.4</span> Measures of
+Relationship</h2>
+<div id="correlation" class="section level3" number="2.4.1">
+<h3><span class="header-section-number">2.4.1</span> Correlation</h3>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVZMjl5S0c1MWJXVnlhV05mWW5KaGJtTm9YMjl5WkdWeWN5d2diV1YwYUc5a0lEMGdYQ0p6Y0dWaGNtMWhibHdpS1Z4dVlHQmdJbjA9IC0tPlxuXG5gYGByXG5jb3IobnVtZXJpY19icmFuY2hfb3JkZXJzLCBtZXRob2QgPSBcInNwZWFybWFuXCIpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY29yKG51bWVyaWNfYnJhbmNoX29yZGVycywgbWV0aG9kID0gXCJzcGVhcm1hblwiKVxuYGBgIn0= -->
+<pre class="r"><code>cor(numeric_branch_orders, method = &quot;spearman&quot;)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiICAgICAgICAgICAgICAgVG90YWxSZXZlbnVlIE51bWJlck9mT3JkZXJzIEF2Z09yZGVyVmFsdWVcblRvdGFsUmV2ZW51ZSAgICAgIDEuMDAwMDAwMCAgICAgIDAuOTQwNjgyNSAgICAgMC40NDA2MTMyXG5OdW1iZXJPZk9yZGVycyAgICAwLjk0MDY4MjUgICAgICAxLjAwMDAwMDAgICAgIDAuMTU5NTMwOVxuQXZnT3JkZXJWYWx1ZSAgICAgMC40NDA2MTMyICAgICAgMC4xNTk1MzA5ICAgICAxLjAwMDAwMDBcbiJ9 -->
+<pre><code>               TotalRevenue NumberOfOrders AvgOrderValue
+TotalRevenue      1.0000000      0.9406825     0.4406132
+NumberOfOrders    0.9406825      1.0000000     0.1595309
+AvgOrderValue     0.4406132      0.1595309     1.0000000</code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+</div>
+<div id="basic-visualizations" class="section level2" number="2.5">
+<h2><span class="header-section-number">2.5</span> Basic
+Visualizations</h2>
+<div id="histogram" class="section level3" number="2.5.1">
+<h3><span class="header-section-number">2.5.1</span> Histogram</h3>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR0Z5S0cxbWNtOTNJRDBnWXlneExETXBLVnh1Wm05eUlDaHBJR2x1SURFNk15bDdYRzRnSUdsbUlDaHBjeTV1ZFcxbGNtbGpLRzUxYldWeWFXTmZZbkpoYm1Ob1gyOXlaR1Z5YzF0YmFWMWRLU2w3WEc0Z0lDQWdhR2x6ZENodWRXMWxjbWxqWDJKeVlXNWphRjl2Y21SbGNuTmJXMmxkWFN3Z1hHNGdJQ0FnSUNBZ0lDQnRZV2x1SUQwZ2JtRnRaWE1vYm5WdFpYSnBZMTlpY21GdVkyaGZiM0prWlhKektWdHBYU3dnWEc0Z0lDQWdJQ0FnSUNCNGJHRmlJRDBnYm1GdFpYTW9iblZ0WlhKcFkxOWljbUZ1WTJoZmIzSmtaWEp6S1Z0cFhTbGNiaUFnZldWc2MyVjdYRzRnSUNBZ2JXVnpjMkZuWlNod1lYTjBaU2hjSWtOdmJIVnRibHdpTENCdVlXMWxjeWh1ZFcxbGNtbGpYMkp5WVc1amFGOXZjbVJsY25NcFcybGRMQ0JjSW1seklHNXZkQ0J1ZFcxbGNtbGpJR0Z1WkNCM2FXeHNJR0psSUhOcmFYQndaV1F1WENJcEtWeHVJQ0I5WEc1OVhHNWNibUJnWUNKOSAtLT5cblxuYGBgclxucGFyKG1mcm93ID0gYygxLDMpKVxuZm9yIChpIGluIDE6Myl7XG4gIGlmIChpcy5udW1lcmljKG51bWVyaWNfYnJhbmNoX29yZGVyc1tbaV1dKSl7XG4gICAgaGlzdChudW1lcmljX2JyYW5jaF9vcmRlcnNbW2ldXSwgXG4gICAgICAgICBtYWluID0gbmFtZXMobnVtZXJpY19icmFuY2hfb3JkZXJzKVtpXSwgXG4gICAgICAgICB4bGFiID0gbmFtZXMobnVtZXJpY19icmFuY2hfb3JkZXJzKVtpXSlcbiAgfWVsc2V7XG4gICAgbWVzc2FnZShwYXN0ZShcIkNvbHVtblwiLCBuYW1lcyhudW1lcmljX2JyYW5jaF9vcmRlcnMpW2ldLCBcImlzIG5vdCBudW1lcmljIGFuZCB3aWxsIGJlIHNraXBwZWQuXCIpKVxuICB9XG59XG5cbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFyKG1mcm93ID0gYygxLDMpKVxuZm9yIChpIGluIDE6Myl7XG4gIGlmIChpcy5udW1lcmljKG51bWVyaWNfYnJhbmNoX29yZGVyc1tbaV1dKSl7XG4gICAgaGlzdChudW1lcmljX2JyYW5jaF9vcmRlcnNbW2ldXSwgXG4gICAgICAgICBtYWluID0gbmFtZXMobnVtZXJpY19icmFuY2hfb3JkZXJzKVtpXSwgXG4gICAgICAgICB4bGFiID0gbmFtZXMobnVtZXJpY19icmFuY2hfb3JkZXJzKVtpXSlcbiAgfWVsc2V7XG4gICAgbWVzc2FnZShwYXN0ZShcIkNvbHVtblwiLCBuYW1lcyhudW1lcmljX2JyYW5jaF9vcmRlcnMpW2ldLCBcImlzIG5vdCBudW1lcmljIGFuZCB3aWxsIGJlIHNraXBwZWQuXCIpKVxuICB9XG59XG5cbmBgYCJ9 -->
+<pre class="r"><code>par(mfrow = c(1,3))
+for (i in 1:3){
+  if (is.numeric(numeric_branch_orders[[i]])){
+    hist(numeric_branch_orders[[i]], 
+         main = names(numeric_branch_orders)[i], 
+         xlab = names(numeric_branch_orders)[i])
+  }else{
+    message(paste(&quot;Column&quot;, names(numeric_branch_orders)[i], &quot;is not numeric and will be skipped.&quot;))
+  }
+}
+</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+<div id="box-and-whisker-plot" class="section level3" number="2.5.2">
+<h3><span class="header-section-number">2.5.2</span> Box and Whisker
+Plot</h3>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR0Z5S0cxbWNtOTNJRDBnWXlneExETXBLVnh1Wm05eUlDaHBJR2x1SURFNk15bDdYRzRnSUdsbUlDaHBjeTV1ZFcxbGNtbGpLRzUxYldWeWFXTmZZbkpoYm1Ob1gyOXlaR1Z5YzF0YmFWMWRLU2w3WEc0Z0lDQWdZbTk0Y0d4dmRDaHVkVzFsY21salgySnlZVzVqYUY5dmNtUmxjbk5iVzJsZFhTd2diV0ZwYmlBOUlHNWhiV1Z6S0c1MWJXVnlhV05mWW5KaGJtTm9YMjl5WkdWeWN5bGJhVjBwWEc0Z0lIMWxiSE5sZTF4dUlDQWdJRzFsYzNOaFoyVW9jR0Z6ZEdVb1hDSkRiMngxYlc1Y0lpd2dibUZ0WlhNb2JuVnRaWEpwWTE5aWNtRnVZMmhmYjNKa1pYSnpLVnRwWFN3Z1hDSnBjeUJ1YjNRZ2JuVnRaWEpwWXlCaGJtUWdkMmxzYkNCaVpTQnphMmx3Y0dWa0xsd2lLU2xjYmlBZ2ZWeHVmVnh1WEc1Z1lHQWlmUT09IC0tPlxuXG5gYGByXG5wYXIobWZyb3cgPSBjKDEsMykpXG5mb3IgKGkgaW4gMTozKXtcbiAgaWYgKGlzLm51bWVyaWMobnVtZXJpY19icmFuY2hfb3JkZXJzW1tpXV0pKXtcbiAgICBib3hwbG90KG51bWVyaWNfYnJhbmNoX29yZGVyc1tbaV1dLCBtYWluID0gbmFtZXMobnVtZXJpY19icmFuY2hfb3JkZXJzKVtpXSlcbiAgfWVsc2V7XG4gICAgbWVzc2FnZShwYXN0ZShcIkNvbHVtblwiLCBuYW1lcyhudW1lcmljX2JyYW5jaF9vcmRlcnMpW2ldLCBcImlzIG5vdCBudW1lcmljIGFuZCB3aWxsIGJlIHNraXBwZWQuXCIpKVxuICB9XG59XG5cbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFyKG1mcm93ID0gYygxLDMpKVxuZm9yIChpIGluIDE6Myl7XG4gIGlmIChpcy5udW1lcmljKG51bWVyaWNfYnJhbmNoX29yZGVyc1tbaV1dKSl7XG4gICAgYm94cGxvdChudW1lcmljX2JyYW5jaF9vcmRlcnNbW2ldXSwgbWFpbiA9IG5hbWVzKG51bWVyaWNfYnJhbmNoX29yZGVycylbaV0pXG4gIH1lbHNle1xuICAgIG1lc3NhZ2UocGFzdGUoXCJDb2x1bW5cIiwgbmFtZXMobnVtZXJpY19icmFuY2hfb3JkZXJzKVtpXSwgXCJpcyBub3QgbnVtZXJpYyBhbmQgd2lsbCBiZSBza2lwcGVkLlwiKSlcbiAgfVxufVxuXG5gYGAifQ== -->
+<pre class="r"><code>par(mfrow = c(1,3))
+for (i in 1:3){
+  if (is.numeric(numeric_branch_orders[[i]])){
+    boxplot(numeric_branch_orders[[i]], main = names(numeric_branch_orders)[i])
+  }else{
+    message(paste(&quot;Column&quot;, names(numeric_branch_orders)[i], &quot;is not numeric and will be skipped.&quot;))
+  }
+}
+</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+<div id="missing-map" class="section level3" number="2.5.3">
+<h3><span class="header-section-number">2.5.3</span> Missing Map</h3>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR0ZqYldGdU9qcHdYMnh2WVdRb1hDSkJiV1ZzYVdGY0lpbGNibTFwYzNOdFlYQW9iblZ0WlhKcFkxOWljbUZ1WTJoZmIzSmtaWEp6TENCamIyd2dQU0JqS0Z3aWNtVmtYQ0lzSUZ3aVozSmxlVndpS1N3Z2JHVm5aVzVrSUQwZ1ZGSlZSU2xjYm1CZ1lDSjkgLS0+XG5cbmBgYHJcbnBhY21hbjo6cF9sb2FkKFwiQW1lbGlhXCIpXG5taXNzbWFwKG51bWVyaWNfYnJhbmNoX29yZGVycywgY29sID0gYyhcInJlZFwiLCBcImdyZXlcIiksIGxlZ2VuZCA9IFRSVUUpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFjbWFuOjpwX2xvYWQoXCJBbWVsaWFcIilcbm1pc3NtYXAobnVtZXJpY19icmFuY2hfb3JkZXJzLCBjb2wgPSBjKFwicmVkXCIsIFwiZ3JleVwiKSwgbGVnZW5kID0gVFJVRSlcbmBgYCJ9 -->
+<pre class="r"><code>pacman::p_load(&quot;Amelia&quot;)
+missmap(numeric_branch_orders, col = c(&quot;red&quot;, &quot;grey&quot;), legend = TRUE)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+<div id="correlation-plot" class="section level3" number="2.5.4">
+<h3><span class="header-section-number">2.5.4</span> Correlation
+Plot</h3>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR0ZqYldGdU9qcHdYMnh2WVdRb1hDSm5aMk52Y25Kd2JHOTBYQ0lwWEc1bloyTnZjbkp3Ykc5MEtHTnZjaWh1ZFcxbGNtbGpYMkp5WVc1amFGOXZjbVJsY25OYkxGMHBLVnh1WEc1Z1lHQWlmUT09IC0tPlxuXG5gYGByXG5wYWNtYW46OnBfbG9hZChcImdnY29ycnBsb3RcIilcbmdnY29ycnBsb3QoY29yKG51bWVyaWNfYnJhbmNoX29yZGVyc1ssXSkpXG5cbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFjbWFuOjpwX2xvYWQoXCJnZ2NvcnJwbG90XCIpXG5nZ2NvcnJwbG90KGNvcihudW1lcmljX2JyYW5jaF9vcmRlcnNbLF0pKVxuXG5gYGAifQ== -->
+<pre class="r"><code>pacman::p_load(&quot;ggcorrplot&quot;)
+ggcorrplot(cor(numeric_branch_orders[,]))
+</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+<div id="scatter-plots" class="section level3" number="2.5.5">
+<h3><span class="header-section-number">2.5.5</span> Scatter Plots</h3>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR0ZqYldGdU9qcHdYMnh2WVdRb1hDSmpiM0p5Y0d4dmRGd2lLVnh1Y0dGcGNuTW9iblZ0WlhKcFkxOWljbUZ1WTJoZmIzSmtaWEp6SkZSdmRHRnNVbVYyWlc1MVpTQitMaXdnWkdGMFlTQTlJRzUxYldWeWFXTmZZbkpoYm1Ob1gyOXlaR1Z5Y3l3Z1kyOXNJRDBnYm5WdFpYSnBZMTlpY21GdVkyaGZiM0prWlhKekpGUnZkR0ZzVW1WMlpXNTFaU2xjYm1CZ1lDSjkgLS0+XG5cbmBgYHJcbnBhY21hbjo6cF9sb2FkKFwiY29ycnBsb3RcIilcbnBhaXJzKG51bWVyaWNfYnJhbmNoX29yZGVycyRUb3RhbFJldmVudWUgfi4sIGRhdGEgPSBudW1lcmljX2JyYW5jaF9vcmRlcnMsIGNvbCA9IG51bWVyaWNfYnJhbmNoX29yZGVycyRUb3RhbFJldmVudWUpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFjbWFuOjpwX2xvYWQoXCJjb3JycGxvdFwiKVxucGFpcnMobnVtZXJpY19icmFuY2hfb3JkZXJzJFRvdGFsUmV2ZW51ZSB+LiwgZGF0YSA9IG51bWVyaWNfYnJhbmNoX29yZGVycywgY29sID0gbnVtZXJpY19icmFuY2hfb3JkZXJzJFRvdGFsUmV2ZW51ZSlcbmBgYCJ9 -->
+<pre class="r"><code>pacman::p_load(&quot;corrplot&quot;)
+pairs(numeric_branch_orders$TotalRevenue ~., data = numeric_branch_orders, col = numeric_branch_orders$TotalRevenue)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR0ZqYldGdU9qcHdYMnh2WVdRb1hDSm5aM0JzYjNReVhDSXBYRzVuWjNCc2IzUW9iblZ0WlhKcFkxOWljbUZ1WTJoZmIzSmtaWEp6TEZ4dUlDQWdJQ0FnSUdGbGN5QW9lQ0E5SUU1MWJXSmxjazltVDNKa1pYSnpMQ0I1SUQwZ1ZHOTBZV3hTWlhabGJuVmxLU2tySUdkbGIyMWZjRzlwYm5Rb0tTc2daMlZ2YlY5emJXOXZkR2dvYldWMGFHOWtJRDBnYkcwcEsyeGhZbk1vWEc0Z0lDQWdJQ0FnSUNCMGFYUnNaU0E5SUZ3aVVtVnNZWFJwYjI1emFHbHdJR0psZEhkbFpXNGdWRzkwWVd3Z1VtVjJaVzUxWlNCaGJtUWdUblZ0WW1WeUlFOW1JRTl5WkdWeWMxd2lMRnh1SUNBZ0lDQWdJQ0FnZUNBOUlGd2lVSFZ5WTJoaGMyVWdSbkpsY1hWbGJtTjVYQ0lzWEc0Z0lDQWdJQ0FnSUNCNUlEMGdYQ0pPZFcxaVpYSWdUMllnVDNKa1pYSnpYQ0pjYmlBZ0lDQWdJQ0FwWEc1Z1lHQWlmUT09IC0tPlxuXG5gYGByXG5wYWNtYW46OnBfbG9hZChcImdncGxvdDJcIilcbmdncGxvdChudW1lcmljX2JyYW5jaF9vcmRlcnMsXG4gICAgICAgYWVzICh4ID0gTnVtYmVyT2ZPcmRlcnMsIHkgPSBUb3RhbFJldmVudWUpKSsgZ2VvbV9wb2ludCgpKyBnZW9tX3Ntb290aChtZXRob2QgPSBsbSkrbGFicyhcbiAgICAgICAgIHRpdGxlID0gXCJSZWxhdGlvbnNoaXAgYmV0d2VlbiBUb3RhbCBSZXZlbnVlIGFuZCBOdW1iZXIgT2YgT3JkZXJzXCIsXG4gICAgICAgICB4ID0gXCJQdXJjaGFzZSBGcmVxdWVuY3lcIixcbiAgICAgICAgIHkgPSBcIk51bWJlciBPZiBPcmRlcnNcIlxuICAgICAgIClcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFjbWFuOjpwX2xvYWQoXCJnZ3Bsb3QyXCIpXG5nZ3Bsb3QobnVtZXJpY19icmFuY2hfb3JkZXJzLFxuICAgICAgIGFlcyAoeCA9IE51bWJlck9mT3JkZXJzLCB5ID0gVG90YWxSZXZlbnVlKSkrIGdlb21fcG9pbnQoKSsgZ2VvbV9zbW9vdGgobWV0aG9kID0gbG0pK2xhYnMoXG4gICAgICAgICB0aXRsZSA9IFwiUmVsYXRpb25zaGlwIGJldHdlZW4gVG90YWwgUmV2ZW51ZSBhbmQgTnVtYmVyIE9mIE9yZGVyc1wiLFxuICAgICAgICAgeCA9IFwiUHVyY2hhc2UgRnJlcXVlbmN5XCIsXG4gICAgICAgICB5ID0gXCJOdW1iZXIgT2YgT3JkZXJzXCJcbiAgICAgICApXG5gYGAifQ== -->
+<pre class="r"><code>pacman::p_load(&quot;ggplot2&quot;)
+ggplot(numeric_branch_orders,
+       aes (x = NumberOfOrders, y = TotalRevenue))+ geom_point()+ geom_smooth(method = lm)+labs(
+         title = &quot;Relationship between Total Revenue and Number Of Orders&quot;,
+         x = &quot;Purchase Frequency&quot;,
+         y = &quot;Number Of Orders&quot;
+       )</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR0ZqYldGdU9qcHdYMnh2WVdRb1hDSm5aM0JzYjNReVhDSXBYRzVuWjNCc2IzUW9iblZ0WlhKcFkxOWljbUZ1WTJoZmIzSmtaWEp6TEZ4dUlDQWdJQ0FnSUdGbGN5QW9lQ0E5SUVGMlowOXlaR1Z5Vm1Gc2RXVXNJSGtnUFNCVWIzUmhiRkpsZG1WdWRXVXBLU3NnWjJWdmJWOXdiMmx1ZENncEt5Qm5aVzl0WDNOdGIyOTBhQ2h0WlhSb2IyUWdQU0JzYlNrcmJHRmljeWhjYmlBZ0lDQWdJQ0FnSUhScGRHeGxJRDBnWENKU1pXeGhkR2x2Ym5Ob2FYQWdZbVYwZDJWbGJpQlViM1JoYkNCU1pYWmxiblZsSUdGdVpDQkJkbVZ5WVdkbElFOXlaR1Z5SUZaaGJIVmxYQ0lzWEc0Z0lDQWdJQ0FnSUNCNElEMGdYQ0pRZFhKamFHRnpaU0JHY21WeGRXVnVZM2xjSWl4Y2JpQWdJQ0FnSUNBZ0lIa2dQU0JjSWtGMlpYSmhaMlVnVDNKa1pYSWdWbUZzZFdWY0lseHVJQ0FnSUNBZ0lDbGNibUJnWUNKOSAtLT5cblxuYGBgclxucGFjbWFuOjpwX2xvYWQoXCJnZ3Bsb3QyXCIpXG5nZ3Bsb3QobnVtZXJpY19icmFuY2hfb3JkZXJzLFxuICAgICAgIGFlcyAoeCA9IEF2Z09yZGVyVmFsdWUsIHkgPSBUb3RhbFJldmVudWUpKSsgZ2VvbV9wb2ludCgpKyBnZW9tX3Ntb290aChtZXRob2QgPSBsbSkrbGFicyhcbiAgICAgICAgIHRpdGxlID0gXCJSZWxhdGlvbnNoaXAgYmV0d2VlbiBUb3RhbCBSZXZlbnVlIGFuZCBBdmVyYWdlIE9yZGVyIFZhbHVlXCIsXG4gICAgICAgICB4ID0gXCJQdXJjaGFzZSBGcmVxdWVuY3lcIixcbiAgICAgICAgIHkgPSBcIkF2ZXJhZ2UgT3JkZXIgVmFsdWVcIlxuICAgICAgIClcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFjbWFuOjpwX2xvYWQoXCJnZ3Bsb3QyXCIpXG5nZ3Bsb3QobnVtZXJpY19icmFuY2hfb3JkZXJzLFxuICAgICAgIGFlcyAoeCA9IEF2Z09yZGVyVmFsdWUsIHkgPSBUb3RhbFJldmVudWUpKSsgZ2VvbV9wb2ludCgpKyBnZW9tX3Ntb290aChtZXRob2QgPSBsbSkrbGFicyhcbiAgICAgICAgIHRpdGxlID0gXCJSZWxhdGlvbnNoaXAgYmV0d2VlbiBUb3RhbCBSZXZlbnVlIGFuZCBBdmVyYWdlIE9yZGVyIFZhbHVlXCIsXG4gICAgICAgICB4ID0gXCJQdXJjaGFzZSBGcmVxdWVuY3lcIixcbiAgICAgICAgIHkgPSBcIkF2ZXJhZ2UgT3JkZXIgVmFsdWVcIlxuICAgICAgIClcbmBgYCJ9 -->
+<pre class="r"><code>pacman::p_load(&quot;ggplot2&quot;)
+ggplot(numeric_branch_orders,
+       aes (x = AvgOrderValue, y = TotalRevenue))+ geom_point()+ geom_smooth(method = lm)+labs(
+         title = &quot;Relationship between Total Revenue and Average Order Value&quot;,
+         x = &quot;Purchase Frequency&quot;,
+         y = &quot;Average Order Value&quot;
+       )</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+</div>
+</div>
+<div id="statistical-test" class="section level1" number="3">
+<h1><span class="header-section-number">3</span> Statistical Test</h1>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHViV3h5WDNSbGMzUWdQQzBnYkcwb1ZHOTBZV3hTWlhabGJuVmxJSDRnVG5WdFltVnlUMlpQY21SbGNuTXJRWFpuVDNKa1pYSldZV3gxWlN0TmIyNTBhQ0FzSUdSaGRHRWdQU0JpY21GdVkyaGZiM0prWlhKektWeHVjM1Z0YldGeWVTaHRiSEpmZEdWemRDbGNibUJnWUNKOSAtLT5cblxuYGBgclxubWxyX3Rlc3QgPC0gbG0oVG90YWxSZXZlbnVlIH4gTnVtYmVyT2ZPcmRlcnMrQXZnT3JkZXJWYWx1ZStNb250aCAsIGRhdGEgPSBicmFuY2hfb3JkZXJzKVxuc3VtbWFyeShtbHJfdGVzdClcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubWxyX3Rlc3QgPC0gbG0oVG90YWxSZXZlbnVlIH4gTnVtYmVyT2ZPcmRlcnMrQXZnT3JkZXJWYWx1ZStNb250aCAsIGRhdGEgPSBicmFuY2hfb3JkZXJzKVxuc3VtbWFyeShtbHJfdGVzdClcbmBgYCJ9 -->
+<pre class="r"><code>mlr_test &lt;- lm(TotalRevenue ~ NumberOfOrders+AvgOrderValue+Month , data = branch_orders)
+summary(mlr_test)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+<div id="confidence-interval" class="section level2" number="3.1">
+<h2><span class="header-section-number">3.1</span> Confidence
+Interval</h2>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVZMjl1Wm1sdWRDaHRiSEpmZEdWemRDd2diR1YyWld3Z1BTQXdMamsxS1Z4dVlHQmdJbjA9IC0tPlxuXG5gYGByXG5jb25maW50KG1scl90ZXN0LCBsZXZlbCA9IDAuOTUpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY29uZmludChtbHJfdGVzdCwgbGV2ZWwgPSAwLjk1KVxuYGBgIn0= -->
+<pre class="r"><code>confint(mlr_test, level = 0.95)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+</div>
+<div id="diagnostic-exploratory-data-analysis" class="section level1"
+number="4">
+<h1><span class="header-section-number">4</span> Diagnostic Exploratory
+Data Analysis</h1>
+<div id="test-of-linearity" class="section level2" number="4.1">
+<h2><span class="header-section-number">4.1</span> Test of
+Linearity</h2>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR3h2ZENodGJISmZkR1Z6ZEN3Z2QyaHBZMmdnUFNBeEtWeHVZR0JnSW4wPSAtLT5cblxuYGBgclxucGxvdChtbHJfdGVzdCwgd2hpY2ggPSAxKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGxvdChtbHJfdGVzdCwgd2hpY2ggPSAxKVxuYGBgIn0= -->
+<pre class="r"><code>plot(mlr_test, which = 1)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+<div id="test-of-independence-of-errors" class="section level2"
+number="4.2">
+<h2><span class="header-section-number">4.2</span> Test of Independence
+of Errors</h2>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR0ZqYldGdU9qcHdYMnh2WVdRb1hDSnNiWFJsYzNSY0lpbGNibVIzZEdWemRDaHRiSEpmZEdWemRDbGNibUJnWUNKOSAtLT5cblxuYGBgclxucGFjbWFuOjpwX2xvYWQoXCJsbXRlc3RcIilcbmR3dGVzdChtbHJfdGVzdClcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFjbWFuOjpwX2xvYWQoXCJsbXRlc3RcIilcbmR3dGVzdChtbHJfdGVzdClcbmBgYCJ9 -->
+<pre class="r"><code>pacman::p_load(&quot;lmtest&quot;)
+dwtest(mlr_test)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+<div id="test-of-normality" class="section level2" number="4.3">
+<h2><span class="header-section-number">4.3</span> Test of
+Normality</h2>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR3h2ZENodGJISmZkR1Z6ZEN3Z2QyaHBZMmdnUFNBeUtWeHVZR0JnSW4wPSAtLT5cblxuYGBgclxucGxvdChtbHJfdGVzdCwgd2hpY2ggPSAyKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGxvdChtbHJfdGVzdCwgd2hpY2ggPSAyKVxuYGBgIn0= -->
+<pre class="r"><code>plot(mlr_test, which = 2)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+<div id="test-of-homoscedasticity" class="section level2" number="4.4">
+<h2><span class="header-section-number">4.4</span> Test of
+Homoscedasticity</h2>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR3h2ZENodGJISmZkR1Z6ZEN3Z2QyaHBZMmdnUFNBektWeHVZR0JnSW4wPSAtLT5cblxuYGBgclxucGxvdChtbHJfdGVzdCwgd2hpY2ggPSAzKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGxvdChtbHJfdGVzdCwgd2hpY2ggPSAzKVxuYGBgIn0= -->
+<pre class="r"><code>plot(mlr_test, which = 3)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+<div id="quantitative-validation-of-assumptions" class="section level2"
+number="4.5">
+<h2><span class="header-section-number">4.5</span> Quantitative
+Validation of Assumptions</h2>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR0ZqYldGdU9qcHdYMnh2WVdRb1hDSm5kbXh0WVZ3aUtWeHVaM1pzYldGZmNtVnpkV3gwSUR3dElHZDJiRzFoS0cxc2NsOTBaWE4wS1Z4dWMzVnRiV0Z5ZVNobmRteHRZVjl5WlhOMWJIUXBYRzVnWUdBaWZRPT0gLS0+XG5cbmBgYHJcbnBhY21hbjo6cF9sb2FkKFwiZ3ZsbWFcIilcbmd2bG1hX3Jlc3VsdCA8LSBndmxtYShtbHJfdGVzdClcbnN1bW1hcnkoZ3ZsbWFfcmVzdWx0KVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFjbWFuOjpwX2xvYWQoXCJndmxtYVwiKVxuZ3ZsbWFfcmVzdWx0IDwtIGd2bG1hKG1scl90ZXN0KVxuc3VtbWFyeShndmxtYV9yZXN1bHQpXG5gYGAifQ== -->
+<pre class="r"><code>pacman::p_load(&quot;gvlma&quot;)
+gvlma_result &lt;- gvlma(mlr_test)
+summary(gvlma_result)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+<div id="test-of-multicollinearity" class="section level2" number="4.6">
+<h2><span class="header-section-number">4.6</span> Test of
+Multicollinearity</h2>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR0ZqYldGdU9qcHdYMnh2WVdRb1hDSmpZWEpjSWlsY2JuWnBaaWh0YkhKZmRHVnpkQ2xjYm1CZ1lDSjkgLS0+XG5cbmBgYHJcbnBhY21hbjo6cF9sb2FkKFwiY2FyXCIpXG52aWYobWxyX3Rlc3QpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFjbWFuOjpwX2xvYWQoXCJjYXJcIilcbnZpZihtbHJfdGVzdClcbmBgYCJ9 -->
+<pre class="r"><code>pacman::p_load(&quot;car&quot;)
+vif(mlr_test)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+</div>
+</div>
+<div id="interpretation-of-the-results" class="section level1"
+number="5">
+<h1><span class="header-section-number">5</span> Interpretation of The
+Results</h1>
+<div id="academic-statement" class="section level2" number="5.1">
+<h2><span class="header-section-number">5.1</span> Academic
+Statement</h2>
+<p>A multiple linear regression analysis was conducted on data from 293
+observations (N = 293) to investigate whether Number of Orders, Average
+Order Value, and Month could significantly predict Total Revenue. The
+results indicate that, Number of Orders significantly predicted Total
+Revenue (β = 364.55, 95% CI [358.29, 370.81], SE = 3.19, <em>t</em>(289)
+= 114.36, <em>p</em> &lt; .001), as did Average Order Value (β = 3.15,
+95% CI [1.69, 4.61], SE = 0.74, <em>t</em>(289) = 4.25, <em>p</em> &lt;
+.001). Month, however, did not significantly predict Total Revenue (β =
+0.26, 95% CI [-0.60, 1.13], SE = 0.44, <em>t</em>(289) = 0.60,
+<em>p</em> = .548) (<em>p</em>&gt;0.05). The model explained 98.09% of
+the variance in Total Revenue (Multiple R² = .981, Adjusted R² = .981).
+The Intercept was -6440.66, 95% CI [-23265.26, 10384.04], SE = 8526.53,
+<em>t</em>(289) = -0.755, <em>p</em> = .451. The residual standard error
+was 3099, indicating a robust model. The full results are present
+below.</p>
+<table>
+<caption>Regression Coefficients Predicting Total Revenue from Number of
+Orders, Avg Order Value, and Month</caption>
+<colgroup>
+<col width="22%" />
+<col width="12%" />
+<col width="11%" />
+<col width="12%" />
+<col width="11%" />
+<col width="29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Predictor</th>
+<th>β</th>
+<th>SE</th>
+<th><em>t</em>(289)</th>
+<th>p-value</th>
+<th>95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(Intercept)</td>
+<td>-6440.66</td>
+<td>8526.53</td>
+<td>-0.755</td>
+<td>.451</td>
+<td>[-23265.26, 10384.04]</td>
+</tr>
+<tr class="even">
+<td>Number of Orders</td>
+<td>364.55</td>
+<td>3.19</td>
+<td>114.36</td>
+<td>&lt; .001</td>
+<td>[358.29, 370.81]</td>
+</tr>
+<tr class="odd">
+<td>Avg Order Value</td>
+<td>3.15</td>
+<td>0.74</td>
+<td>4.25</td>
+<td>&lt; .001</td>
+<td>[1.69, 4.61]</td>
+</tr>
+<tr class="even">
+<td>Month</td>
+<td>0.26</td>
+<td>0.44</td>
+<td>0.60</td>
+<td>.548</td>
+<td>[-0.60, 1.13]</td>
+</tr>
+</tbody>
+</table>
+<p>Note: N = 293; SE = Standard Error; CI = Confidence Interval</p>
+<p>The Durbin-Watson statistic (DW = 2.01, p = .5061) supported the
+assumption of independence of residuals, and Variance Inflation Factors
+(VIFs) for all predictors were below 1.13, indicating no
+multicollinearity. These diagnostics affirm the reliability of the
+model.</p>
+<p>These findings indicate that while time (Month) does not
+significantly predict revenue, the volume and value of orders are both
+statistically and practically significant contributors to revenue. The
+very high R² value confirms that these predictors capture nearly all the
+explainable variation in revenue, making the model very robust.</p>
+</div>
+<div id="business-analysis" class="section level2" number="5.2">
+<h2><span class="header-section-number">5.2</span> Business
+Analysis</h2>
+<p>The analysis reveals that Total Revenue is strongly influenced by the
+<strong>Number of Orders</strong> and the <strong>Average Order
+Value</strong>, while the month of the transaction does not appear to
+have a significant direct effect. This means that increasing the number
+of orders placed and encouraging customers to spend more per order are
+the most effective strategies for increasing revenue.</p>
+<p><strong>Reccomendation:</strong> Focus efforts on increasing order
+volumes and up-selling or bundling products to improve average order
+value. Seasonal timing (month) may have indirect effects through
+customer behavior but is not a direct predictor of revenue when compared
+to the other two variables.</p>
+</div>
+<div id="limitations" class="section level2" number="5.3">
+<h2><span class="header-section-number">5.3</span> Limitations</h2>
+<ol style="list-style-type: decimal">
+<li><p><strong>Broken Assumptions:</strong> The global check (GVLMA)
+shows our model violates key rules (normality, correct link, equal error
+variance). This indicates the resultant p‑values and confidence
+intervals may be incorrect.</p></li>
+<li><p><strong>Non‑Normal Residuals:</strong> The Q–Q plot curves at
+both ends, so errors are not normally shaped, this likely skews the
+results.</p></li>
+<li><p><strong>Unequal Error Spread:</strong> The Scale–Location plot
+and GVLMA suggest that errors grow as predictions grow. This breaks the
+“equal spread” rule and can make standard errors too small.</p></li>
+<li><p><strong>Wrong Model Shape:</strong> GVLMA flagged the link
+function, meaning a straight‑line model may not fit. An alternative
+model may more accurately map this relationship.</p></li>
+</ol>
+<!-- rnb-text-end -->
+</div>
+</div>
+
+<div id="rmd-source-code">LS0tDQp0aXRsZTogIkNBVCAxIE5vdGVib29rIg0KYXV0aG9yOiAiMTUyODk0Ig0KZGF0ZTogImByIFN5cy5EYXRlKClgIiANCm91dHB1dDogDQogIHBkZl9kb2N1bWVudDogDQogICAgdG9jOiB0cnVlDQogICAgdG9jX2RlcHRoOiA0DQogICAgbnVtYmVyX3NlY3Rpb25zOiB0cnVlDQogICAgZmlnX2hlaWdodDogNg0KICAgIGZpZ19jcm9wOiBmYWxzZQ0KICAgIGtlZXBfdGV4OiB0cnVlDQogICAgbGF0ZXhfZW5naW5lOiB4ZWxhdGV4DQogIGh0bWxfbm90ZWJvb2s6IA0KICAgIHRvYzogdHJ1ZSANCiAgICB0b2NfZGVwdGg6IDQgDQogICAgbnVtYmVyX3NlY3Rpb25zOiB0cnVlIA0KICAgIGZpZ193aWR0aDogNiANCiAgICBzZWxmX2NvbnRhaW5lZDogZmFsc2UgDQogIHdvcmRfZG9jdW1lbnQ6IA0KICAgIHRvYzogdHJ1ZSANCiAgICB0b2NfZGVwdGg6IDQgDQogICAgbnVtYmVyX3NlY3Rpb25zOiB0cnVlIA0KICAgIGZpZ193aWR0aDogNiANCiAgICBrZWVwX21kOiB0cnVlIA0KICBodG1sX2RvY3VtZW50OiANCiAgICB0b2M6IHRydWUNCiAgICB0b2NfZGVwdGg6IDQNCiAgICBudW1iZXJfc2VjdGlvbnM6IHRydWUNCiAgICBmaWdfd2lkdGg6IDYNCiAgICBmaWdfaGVpZ2h0OiA2DQogICAgc2VsZl9jb250YWluZWQ6IGZhbHNlDQogICAga2VlcF9tZDogdHJ1ZQ0KLS0tDQoNCioqSW5zdGFsbGluZyBQYWNrYWdlcyoqDQoNCmBgYHtyIGluc3RhbGxfcGFja2FnZXMsZWNobz1UUlVFLCBtZXNzYWdlPUZBTFNFLCB3YXJuaW5nPUZBTFNFfQ0KaWYgKCEicGFjbWFuIiAlaW4lIGluc3RhbGxlZC5wYWNrYWdlcygpWywgIlBhY2thZ2UiXSkgeyANCmluc3RhbGwucGFja2FnZXMoInBhY21hbiIsIGRlcGVuZGVuY2llcyA9IFRSVUUpIA0KbGlicmFyeSgicGFjbWFuIiwgY2hhcmFjdGVyLm9ubHkgPSBUUlVFKSANCn0gDQpwYWNtYW46OnBfbG9hZCgiaGVyZSIpIA0Ka25pdHI6Om9wdHNfa25pdCRzZXQocm9vdC5kaXIgPSBoZXJlOjpoZXJlKCkpIA0KYGBgDQoNCiMgTG9hZCBEYXRhIFNldA0KDQpgYGB7ciBsb2FkX2RhdGEsIGVjaG89VFJVRSwgbWVzc2FnZT1GQUxTRSwgd2FybmluZz1GQUxTRX0NCnBhY21hbjo6cF9sb2FkKCJyZWFkciIpIA0KYnJhbmNoX29yZGVycyA8LSByZWFkX2NzdigiLi9kYXRhL2JyYW5jaF9vcmRlcl9kYXRhLmNzdiIsDQogICAgICAgICAgICAgICAgICAgICAgICAgICAgY29sX3R5cGVzID0gY29scygNCiAgICBNb250aCA9IGNvbF9kYXRlKGZvcm1hdCA9ICIlWS0lbSIpLA0KICAgIEJyYW5jaENvdW50eSA9IGNvbF9mYWN0b3IobGV2ZWxzID0gYygiS2lzdW11IiwgIk1vbWJhc2EiLCAiTmFpcm9iaSIsICJOYWt1cnUiLCAiTnllcmkiLCAiVWFzaW4gR2lzaHUiKSksDQogICAgVG90YWxSZXZlbnVlID0gY29sX2RvdWJsZSgpLA0KICAgIE51bWJlck9mT3JkZXJzID0gY29sX2ludGVnZXIoKSwNCiAgICBBdmdPcmRlclZhbHVlID0gY29sX2RvdWJsZSgpDQogICkNCikNCmhlYWQoYnJhbmNoX29yZGVycykNCmBgYA0KDQojIEluaXRpYWwgRXhwbG9yYXRvcnkgRGF0YSBBbmFseXNpcw0KDQojIyBNZWFzdXJlcyBvZiBGcmVxdWVuY3kNCg0KKipEaW1lbnNpb25zKioNCg0KYGBge3IgZGltZW5zaW9ucywgZWNobz1UUlVFLCBtZXNzYWdlPUZBTFNFLCB3YXJuaW5nPUZBTFNFfQ0KZGltKGJyYW5jaF9vcmRlcnMpDQpgYGANCg0KKipEYXRhIFR5cGVzKioNCg0KYGBge3IgZGF0YV90eXBlcywgZWNobz1UUlVFLCBtZXNzYWdlPUZBTFNFLCB3YXJuaW5nPUZBTFNFfQ0Kc2FwcGx5KGJyYW5jaF9vcmRlcnMsIGNsYXNzKQ0KYGBgDQoNCiMjIE1lYXN1cmVzIG9mIENlbnRyYWwgVGVuZGVuY3kNCg0KYGBge3IgbWVhc3VyZXNfb2ZfY2VudHJhbF90ZW5kYW5jeSwgZWNobz1UUlVFLCBtZXNzYWdlPUZBTFNFLCB3YXJuaW5nPUZBTFNFfQ0Kc3VtbWFyeShicmFuY2hfb3JkZXJzKQ0KYGBgDQoNCiMjIE1lYXN1cmVzIG9mIERpc3RyaWJ1dGlvbg0KDQoqKlNlcGFyYXRpbmcgTnVtZXJpYyBEYXRhKioNCg0KYGBge3IgbnVtZXJpY19kYXRhLCBlY2hvPVRSVUUsIG1lc3NhZ2U9RkFMU0UsIHdhcm5pbmc9RkFMU0V9DQpudW1lcmljX2JyYW5jaF9vcmRlcnMgPC0gYnJhbmNoX29yZGVyc1ssYygiVG90YWxSZXZlbnVlIiwgIk51bWJlck9mT3JkZXJzIiwgIkF2Z09yZGVyVmFsdWUiKV0NCmBgYA0KDQojIyMgU3RhbmRhcmQgRGV2aWF0aW9uDQoNCmBgYHtyIGRpc3RyaWJ1dGlvbl9zdGFuZGFyZF9kZXZpYXRpb24sIGVjaG89VFJVRSwgbWVzc2FnZT1GQUxTRSwgd2FybmluZz1GQUxTRX0NCnNhcHBseShudW1lcmljX2JyYW5jaF9vcmRlcnNbLF0sIHNkKQ0KYGBgDQoNCiMjIyBLdXJ0b3Npcw0KDQpgYGB7ciBkaXN0cmlidXRpb25fa3VydG9zaXMsIGVjaG89VFJVRSwgbWVzc2FnZT1GQUxTRSwgd2FybmluZz1GQUxTRX0NCnBhY21hbjo6cF9sb2FkKCJlMTA3MSIpDQpzYXBwbHkobnVtZXJpY19icmFuY2hfb3JkZXJzLCBrdXJ0b3NpcywgdHlwZSA9IDIpDQpgYGANCg0KIyMjIFNrZXduZXNzDQoNCmBgYHtyIGRpc3RyaWJ1dGlvbl9za2V3bmVzcywgZWNobz1UUlVFLCBtZXNzYWdlPUZBTFNFLCB3YXJuaW5nPUZBTFNFfQ0Kc2FwcGx5KG51bWVyaWNfYnJhbmNoX29yZGVycywgc2tld25lc3MsIHR5cGUgPSAyKQ0KYGBgDQoNCiMjIE1lYXN1cmVzIG9mIFJlbGF0aW9uc2hpcA0KDQojIyMgQ29ycmVsYXRpb24NCg0KYGBge3IgZGlzdHJpYnV0aW9uX2NvcnJlbGF0aW9uLCBlY2hvPVRSVUUsIG1lc3NhZ2U9RkFMU0UsIHdhcm5pbmc9RkFMU0V9DQpjb3IobnVtZXJpY19icmFuY2hfb3JkZXJzLCBtZXRob2QgPSAic3BlYXJtYW4iKQ0KYGBgDQoNCiMjIEJhc2ljIFZpc3VhbGl6YXRpb25zDQoNCiMjIyBIaXN0b2dyYW0NCg0KYGBge3IgdmlzdWFsaXphdGlvbl9oaXN0b2dyYW0sIGVjaG89VFJVRSwgZmlnLndpZHRoPTYsIG1lc3NhZ2U9RkFMU0UsIHdhcm5pbmc9RkFMU0V9DQpwYXIobWZyb3cgPSBjKDEsMykpDQpmb3IgKGkgaW4gMTozKXsNCiAgaWYgKGlzLm51bWVyaWMobnVtZXJpY19icmFuY2hfb3JkZXJzW1tpXV0pKXsNCiAgICBoaXN0KG51bWVyaWNfYnJhbmNoX29yZGVyc1tbaV1dLCANCiAgICAgICAgIG1haW4gPSBuYW1lcyhudW1lcmljX2JyYW5jaF9vcmRlcnMpW2ldLCANCiAgICAgICAgIHhsYWIgPSBuYW1lcyhudW1lcmljX2JyYW5jaF9vcmRlcnMpW2ldKQ0KICB9ZWxzZXsNCiAgICBtZXNzYWdlKHBhc3RlKCJDb2x1bW4iLCBuYW1lcyhudW1lcmljX2JyYW5jaF9vcmRlcnMpW2ldLCAiaXMgbm90IG51bWVyaWMgYW5kIHdpbGwgYmUgc2tpcHBlZC4iKSkNCiAgfQ0KfQ0KDQpgYGANCg0KIyMjIEJveCBhbmQgV2hpc2tlciBQbG90DQoNCmBgYHtyIHZpc3VhbGl6YXRpb25fYm94cGxvdCwgZWNobz1UUlVFLCBmaWcud2lkdGg9NiwgbWVzc2FnZT1GQUxTRSwgd2FybmluZz1GQUxTRX0NCnBhcihtZnJvdyA9IGMoMSwzKSkNCmZvciAoaSBpbiAxOjMpew0KICBpZiAoaXMubnVtZXJpYyhudW1lcmljX2JyYW5jaF9vcmRlcnNbW2ldXSkpew0KICAgIGJveHBsb3QobnVtZXJpY19icmFuY2hfb3JkZXJzW1tpXV0sIG1haW4gPSBuYW1lcyhudW1lcmljX2JyYW5jaF9vcmRlcnMpW2ldKQ0KICB9ZWxzZXsNCiAgICBtZXNzYWdlKHBhc3RlKCJDb2x1bW4iLCBuYW1lcyhudW1lcmljX2JyYW5jaF9vcmRlcnMpW2ldLCAiaXMgbm90IG51bWVyaWMgYW5kIHdpbGwgYmUgc2tpcHBlZC4iKSkNCiAgfQ0KfQ0KDQpgYGANCg0KIyMjIE1pc3NpbmcgTWFwDQoNCmBgYHtyIG1pc3NpbmdfZGF0YV9wbG90LCBlY2hvPVRSVUUsIGZpZy53aWR0aD02LCBtZXNzYWdlPUZBTFNFLCB3YXJuaW5nPUZBTFNFfQ0KcGFjbWFuOjpwX2xvYWQoIkFtZWxpYSIpDQptaXNzbWFwKG51bWVyaWNfYnJhbmNoX29yZGVycywgY29sID0gYygicmVkIiwgImdyZXkiKSwgbGVnZW5kID0gVFJVRSkNCmBgYA0KDQojIyMgQ29ycmVsYXRpb24gUGxvdA0KDQpgYGB7ciBjb3JyZWxhdGlvbl9wbG90LCBlY2hvPVRSVUUsIGZpZy53aWR0aD02LCBtZXNzYWdlPUZBTFNFLCB3YXJuaW5nPUZBTFNFfQ0KcGFjbWFuOjpwX2xvYWQoImdnY29ycnBsb3QiKQ0KZ2djb3JycGxvdChjb3IobnVtZXJpY19icmFuY2hfb3JkZXJzWyxdKSkNCg0KYGBgDQoNCiMjIyBTY2F0dGVyIFBsb3RzDQoNCmBgYHtyIHNjYXR0ZXJfcGxvdF8xLCBlY2hvPVRSVUUsIGZpZy53aWR0aD02LCBtZXNzYWdlPUZBTFNFLCB3YXJuaW5nPUZBTFNFfQ0KcGFjbWFuOjpwX2xvYWQoImNvcnJwbG90IikNCnBhaXJzKG51bWVyaWNfYnJhbmNoX29yZGVycyRUb3RhbFJldmVudWUgfi4sIGRhdGEgPSBudW1lcmljX2JyYW5jaF9vcmRlcnMsIGNvbCA9IG51bWVyaWNfYnJhbmNoX29yZGVycyRUb3RhbFJldmVudWUpDQpgYGANCg0KYGBge3Igc2NhdHRlcl9wbG90XzIsIGVjaG89VFJVRSwgZmlnLndpZHRoPTYsIG1lc3NhZ2U9RkFMU0UsIHdhcm5pbmc9RkFMU0V9DQpwYWNtYW46OnBfbG9hZCgiZ2dwbG90MiIpDQpnZ3Bsb3QobnVtZXJpY19icmFuY2hfb3JkZXJzLA0KICAgICAgIGFlcyAoeCA9IE51bWJlck9mT3JkZXJzLCB5ID0gVG90YWxSZXZlbnVlKSkrIGdlb21fcG9pbnQoKSsgZ2VvbV9zbW9vdGgobWV0aG9kID0gbG0pK2xhYnMoDQogICAgICAgICB0aXRsZSA9ICJSZWxhdGlvbnNoaXAgYmV0d2VlbiBUb3RhbCBSZXZlbnVlIGFuZCBOdW1iZXIgT2YgT3JkZXJzIiwNCiAgICAgICAgIHggPSAiUHVyY2hhc2UgRnJlcXVlbmN5IiwNCiAgICAgICAgIHkgPSAiTnVtYmVyIE9mIE9yZGVycyINCiAgICAgICApDQpgYGANCg0KYGBge3Igc2NhdHRlcl9wbG90XzMsIGVjaG89VFJVRSwgZmlnLndpZHRoPTYsIG1lc3NhZ2U9RkFMU0UsIHdhcm5pbmc9RkFMU0V9DQpwYWNtYW46OnBfbG9hZCgiZ2dwbG90MiIpDQpnZ3Bsb3QobnVtZXJpY19icmFuY2hfb3JkZXJzLA0KICAgICAgIGFlcyAoeCA9IEF2Z09yZGVyVmFsdWUsIHkgPSBUb3RhbFJldmVudWUpKSsgZ2VvbV9wb2ludCgpKyBnZW9tX3Ntb290aChtZXRob2QgPSBsbSkrbGFicygNCiAgICAgICAgIHRpdGxlID0gIlJlbGF0aW9uc2hpcCBiZXR3ZWVuIFRvdGFsIFJldmVudWUgYW5kIEF2ZXJhZ2UgT3JkZXIgVmFsdWUiLA0KICAgICAgICAgeCA9ICJQdXJjaGFzZSBGcmVxdWVuY3kiLA0KICAgICAgICAgeSA9ICJBdmVyYWdlIE9yZGVyIFZhbHVlIg0KICAgICAgICkNCmBgYA0KDQojIFN0YXRpc3RpY2FsIFRlc3QNCg0KYGBge3Igc3RhdGlzdGljYWxfdGVzdCwgZWNobz1UUlVFLCBtZXNzYWdlPUZBTFNFLCB3YXJuaW5nPUZBTFNFfQ0KbWxyX3Rlc3QgPC0gbG0oVG90YWxSZXZlbnVlIH4gTnVtYmVyT2ZPcmRlcnMrQXZnT3JkZXJWYWx1ZStNb250aCAsIGRhdGEgPSBicmFuY2hfb3JkZXJzKQ0Kc3VtbWFyeShtbHJfdGVzdCkNCmBgYA0KDQojIyBDb25maWRlbmNlIEludGVydmFsDQoNCmBgYHtyIGNvbmZpZGVuY2VfaW50ZXJ2YWwsIGVjaG89VFJVRSwgbWVzc2FnZT1GQUxTRSwgd2FybmluZz1GQUxTRX0NCmNvbmZpbnQobWxyX3Rlc3QsIGxldmVsID0gMC45NSkNCmBgYA0KDQojIERpYWdub3N0aWMgRXhwbG9yYXRvcnkgRGF0YSBBbmFseXNpcw0KDQojIyBUZXN0IG9mIExpbmVhcml0eQ0KDQpgYGB7ciB0ZXN0X29mX2xpbmVhcml0eSwgZWNobz1UUlVFLCBmaWcud2lkdGg9NiwgbWVzc2FnZT1GQUxTRSwgd2FybmluZz1GQUxTRX0NCnBsb3QobWxyX3Rlc3QsIHdoaWNoID0gMSkNCmBgYA0KDQojIyBUZXN0IG9mIEluZGVwZW5kZW5jZSBvZiBFcnJvcnMNCg0KYGBge3IgdGVzdF9vZl9pbmRlcGVuZGVuY2Vfb2ZfZXJyb3JzLCBlY2hvPVRSVUUsIG1lc3NhZ2U9RkFMU0UsIHdhcm5pbmc9RkFMU0V9DQpwYWNtYW46OnBfbG9hZCgibG10ZXN0IikNCmR3dGVzdChtbHJfdGVzdCkNCmBgYA0KDQojIyBUZXN0IG9mIE5vcm1hbGl0eQ0KDQpgYGB7ciB0ZXN0X29mX25vcm1hbGl0eSwgZWNobz1UUlVFLCBmaWcud2lkdGg9NiwgbWVzc2FnZT1GQUxTRSwgd2FybmluZz1GQUxTRX0NCnBsb3QobWxyX3Rlc3QsIHdoaWNoID0gMikNCmBgYA0KDQojIyBUZXN0IG9mIEhvbW9zY2VkYXN0aWNpdHkNCg0KYGBge3IgdGVzdF9vZl9ob21vc2NlZGFzdGljaXR5LCBlY2hvPVRSVUUsIGZpZy53aWR0aD02LCBtZXNzYWdlPUZBTFNFLCB3YXJuaW5nPUZBTFNFfQ0KcGxvdChtbHJfdGVzdCwgd2hpY2ggPSAzKQ0KYGBgDQoNCiMjIFF1YW50aXRhdGl2ZSBWYWxpZGF0aW9uIG9mIEFzc3VtcHRpb25zDQoNCmBgYHtyIHF1YW50aXRhdGl2ZV92YWxpZGF0aW9uX29mX2Fzc3VtcHRpb25zLCBlY2hvPVRSVUUsIG1lc3NhZ2U9RkFMU0UsIHdhcm5pbmc9RkFMU0V9DQpwYWNtYW46OnBfbG9hZCgiZ3ZsbWEiKQ0KZ3ZsbWFfcmVzdWx0IDwtIGd2bG1hKG1scl90ZXN0KQ0Kc3VtbWFyeShndmxtYV9yZXN1bHQpDQpgYGANCg0KIyMgVGVzdCBvZiBNdWx0aWNvbGxpbmVhcml0eQ0KDQpgYGB7ciB0ZXN0X29mX211bHRpY29sbGluZWFyaXR5LCBlY2hvPVRSVUUsIG1lc3NhZ2U9RkFMU0UsIHdhcm5pbmc9RkFMU0V9DQpwYWNtYW46OnBfbG9hZCgiY2FyIikNCnZpZihtbHJfdGVzdCkNCmBgYA0KDQojIEludGVycHJldGF0aW9uIG9mIFRoZSBSZXN1bHRzDQoNCiMjIEFjYWRlbWljIFN0YXRlbWVudA0KDQpBIG11bHRpcGxlIGxpbmVhciByZWdyZXNzaW9uIGFuYWx5c2lzIHdhcyBjb25kdWN0ZWQgb24gZGF0YSBmcm9tIDI5MyBvYnNlcnZhdGlvbnMgKE4gPSAyOTMpIHRvIGludmVzdGlnYXRlIHdoZXRoZXIgTnVtYmVyIG9mIE9yZGVycywgQXZlcmFnZSBPcmRlciBWYWx1ZSwgYW5kIE1vbnRoIGNvdWxkIHNpZ25pZmljYW50bHkgcHJlZGljdCBUb3RhbCBSZXZlbnVlLiBUaGUgcmVzdWx0cyBpbmRpY2F0ZSB0aGF0LCBOdW1iZXIgb2YgT3JkZXJzIHNpZ25pZmljYW50bHkgcHJlZGljdGVkIFRvdGFsIFJldmVudWUgKM6yID0gMzY0LjU1LCA5NSUgQ0kgWzM1OC4yOSwgMzcwLjgxXSwgU0UgPSAzLjE5LCAqdCooMjg5KSA9IDExNC4zNiwgKnAqIFw8IC4wMDEpLCBhcyBkaWQgQXZlcmFnZSBPcmRlciBWYWx1ZSAozrIgPSAzLjE1LCA5NSUgQ0kgWzEuNjksIDQuNjFdLCBTRSA9IDAuNzQsICp0KigyODkpID0gNC4yNSwgKnAqIFw8IC4wMDEpLiBNb250aCwgaG93ZXZlciwgZGlkIG5vdCBzaWduaWZpY2FudGx5IHByZWRpY3QgVG90YWwgUmV2ZW51ZSAozrIgPSAwLjI2LCA5NSUgQ0kgWy0wLjYwLCAxLjEzXSwgU0UgPSAwLjQ0LCAqdCooMjg5KSA9IDAuNjAsICpwKiA9IC41NDgpICgqcCpcPjAuMDUpLiBUaGUgbW9kZWwgZXhwbGFpbmVkIDk4LjA5JSBvZiB0aGUgdmFyaWFuY2UgaW4gVG90YWwgUmV2ZW51ZSAoTXVsdGlwbGUgUsKyID0gLjk4MSwgQWRqdXN0ZWQgUsKyID0gLjk4MSkuIFRoZSBJbnRlcmNlcHQgd2FzIC02NDQwLjY2LCA5NSUgQ0kgWy0yMzI2NS4yNiwgMTAzODQuMDRdLCBTRSA9IDg1MjYuNTMsICp0KigyODkpID0gLTAuNzU1LCAqcCogPSAuNDUxLiBUaGUgcmVzaWR1YWwgc3RhbmRhcmQgZXJyb3Igd2FzIDMwOTksIGluZGljYXRpbmcgYSByb2J1c3QgbW9kZWwuIFRoZSBmdWxsIHJlc3VsdHMgYXJlIHByZXNlbnQgYmVsb3cuDQoNCnwgUHJlZGljdG9yICAgICAgICB8IM6yICAgICAgICB8IFNFICAgICAgfCAqdCooMjg5KSB8IHAtdmFsdWUgfCA5NSUgQ0kgICAgICAgICAgICAgICAgfA0KfC0tLS0tLS0tLS0tLS0tLS0tLXwtLS0tLS0tLS0tfC0tLS0tLS0tLXwtLS0tLS0tLS0tfC0tLS0tLS0tLXwtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLXwNCnwgKEludGVyY2VwdCkgICAgICB8IC02NDQwLjY2IHwgODUyNi41MyB8IC0wLjc1NSAgIHwgLjQ1MSAgICB8IFstMjMyNjUuMjYsIDEwMzg0LjA0XSB8DQp8IE51bWJlciBvZiBPcmRlcnMgfCAzNjQuNTUgICB8IDMuMTkgICAgfCAxMTQuMzYgICB8IFw8IC4wMDEgfCBbMzU4LjI5LCAzNzAuODFdICAgICAgfA0KfCBBdmcgT3JkZXIgVmFsdWUgIHwgMy4xNSAgICAgfCAwLjc0ICAgIHwgNC4yNSAgICAgfCBcPCAuMDAxIHwgWzEuNjksIDQuNjFdICAgICAgICAgIHwNCnwgTW9udGggICAgICAgICAgICB8IDAuMjYgICAgIHwgMC40NCAgICB8IDAuNjAgICAgIHwgLjU0OCAgICB8IFstMC42MCwgMS4xM10gICAgICAgICB8DQoNCjogUmVncmVzc2lvbiBDb2VmZmljaWVudHMgUHJlZGljdGluZyBUb3RhbCBSZXZlbnVlIGZyb20gTnVtYmVyIG9mIE9yZGVycywgQXZnIE9yZGVyIFZhbHVlLCBhbmQgTW9udGgNCg0KTm90ZTogTiA9IDI5MzsgU0UgPSBTdGFuZGFyZCBFcnJvcjsgQ0kgPSBDb25maWRlbmNlIEludGVydmFsDQoNClRoZSBEdXJiaW4tV2F0c29uIHN0YXRpc3RpYyAoRFcgPSAyLjAxLCBwID0gLjUwNjEpIHN1cHBvcnRlZCB0aGUgYXNzdW1wdGlvbiBvZiBpbmRlcGVuZGVuY2Ugb2YgcmVzaWR1YWxzLCBhbmQgVmFyaWFuY2UgSW5mbGF0aW9uIEZhY3RvcnMgKFZJRnMpIGZvciBhbGwgcHJlZGljdG9ycyB3ZXJlIGJlbG93IDEuMTMsIGluZGljYXRpbmcgbm8gbXVsdGljb2xsaW5lYXJpdHkuIFRoZXNlIGRpYWdub3N0aWNzIGFmZmlybSB0aGUgcmVsaWFiaWxpdHkgb2YgdGhlIG1vZGVsLg0KDQpUaGVzZSBmaW5kaW5ncyBpbmRpY2F0ZSB0aGF0IHdoaWxlIHRpbWUgKE1vbnRoKSBkb2VzIG5vdCBzaWduaWZpY2FudGx5IHByZWRpY3QgcmV2ZW51ZSwgdGhlIHZvbHVtZSBhbmQgdmFsdWUgb2Ygb3JkZXJzIGFyZSBib3RoIHN0YXRpc3RpY2FsbHkgYW5kIHByYWN0aWNhbGx5IHNpZ25pZmljYW50IGNvbnRyaWJ1dG9ycyB0byByZXZlbnVlLiBUaGUgdmVyeSBoaWdoIFLCsiB2YWx1ZSBjb25maXJtcyB0aGF0IHRoZXNlIHByZWRpY3RvcnMgY2FwdHVyZSBuZWFybHkgYWxsIHRoZSBleHBsYWluYWJsZSB2YXJpYXRpb24gaW4gcmV2ZW51ZSwgbWFraW5nIHRoZSBtb2RlbCB2ZXJ5IHJvYnVzdC4NCg0KIyMgQnVzaW5lc3MgQW5hbHlzaXMNCg0KVGhlIGFuYWx5c2lzIHJldmVhbHMgdGhhdCBUb3RhbCBSZXZlbnVlIGlzIHN0cm9uZ2x5IGluZmx1ZW5jZWQgYnkgdGhlICoqTnVtYmVyIG9mIE9yZGVycyoqIGFuZCB0aGUgKipBdmVyYWdlIE9yZGVyIFZhbHVlKiosIHdoaWxlIHRoZSBtb250aCBvZiB0aGUgdHJhbnNhY3Rpb24gZG9lcyBub3QgYXBwZWFyIHRvIGhhdmUgYSBzaWduaWZpY2FudCBkaXJlY3QgZWZmZWN0LiBUaGlzIG1lYW5zIHRoYXQgaW5jcmVhc2luZyB0aGUgbnVtYmVyIG9mIG9yZGVycyBwbGFjZWQgYW5kIGVuY291cmFnaW5nIGN1c3RvbWVycyB0byBzcGVuZCBtb3JlIHBlciBvcmRlciBhcmUgdGhlIG1vc3QgZWZmZWN0aXZlIHN0cmF0ZWdpZXMgZm9yIGluY3JlYXNpbmcgcmV2ZW51ZS4NCg0KKipSZWNjb21lbmRhdGlvbjoqKiBGb2N1cyBlZmZvcnRzIG9uIGluY3JlYXNpbmcgb3JkZXIgdm9sdW1lcyBhbmQgdXAtc2VsbGluZyBvciBidW5kbGluZyBwcm9kdWN0cyB0byBpbXByb3ZlIGF2ZXJhZ2Ugb3JkZXIgdmFsdWUuIFNlYXNvbmFsIHRpbWluZyAobW9udGgpIG1heSBoYXZlIGluZGlyZWN0IGVmZmVjdHMgdGhyb3VnaCBjdXN0b21lciBiZWhhdmlvciBidXQgaXMgbm90IGEgZGlyZWN0IHByZWRpY3RvciBvZiByZXZlbnVlIHdoZW4gY29tcGFyZWQgdG8gdGhlIG90aGVyIHR3byB2YXJpYWJsZXMuDQoNCiMjIExpbWl0YXRpb25zDQoNCjEuICAqKkJyb2tlbiBBc3N1bXB0aW9uczoqKiBUaGUgZ2xvYmFsIGNoZWNrIChHVkxNQSkgc2hvd3Mgb3VyIG1vZGVsIHZpb2xhdGVzIGtleSBydWxlcyAobm9ybWFsaXR5LCBjb3JyZWN0IGxpbmssIGVxdWFsIGVycm9yIHZhcmlhbmNlKS4gVGhpcyBpbmRpY2F0ZXMgdGhlIHJlc3VsdGFudCBw4oCRdmFsdWVzIGFuZCBjb25maWRlbmNlIGludGVydmFscyBtYXkgYmUgaW5jb3JyZWN0Lg0KDQoyLiAgKipOb27igJFOb3JtYWwgUmVzaWR1YWxzOioqIFRoZSBR4oCTUSBwbG90IGN1cnZlcyBhdCBib3RoIGVuZHMsIHNvIGVycm9ycyBhcmUgbm90IG5vcm1hbGx5IHNoYXBlZCwgdGhpcyBsaWtlbHkgc2tld3MgdGhlIHJlc3VsdHMuDQoNCjMuICAqKlVuZXF1YWwgRXJyb3IgU3ByZWFkOioqIFRoZSBTY2FsZeKAk0xvY2F0aW9uIHBsb3QgYW5kIEdWTE1BIHN1Z2dlc3QgdGhhdCBlcnJvcnMgZ3JvdyBhcyBwcmVkaWN0aW9ucyBncm93LiBUaGlzIGJyZWFrcyB0aGUg4oCcZXF1YWwgc3ByZWFk4oCdIHJ1bGUgYW5kIGNhbiBtYWtlIHN0YW5kYXJkIGVycm9ycyB0b28gc21hbGwuDQoNCjQuICAqKldyb25nIE1vZGVsIFNoYXBlOioqIEdWTE1BIGZsYWdnZWQgdGhlIGxpbmsgZnVuY3Rpb24sIG1lYW5pbmcgYSBzdHJhaWdodOKAkWxpbmUgbW9kZWwgbWF5IG5vdCBmaXQuIEFuIGFsdGVybmF0aXZlIG1vZGVsIG1heSBtb3JlIGFjY3VyYXRlbHkgbWFwIHRoaXMgcmVsYXRpb25zaGlwLg0K</div>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+$(document).ready(function () {
+  $('.knitsql-table').addClass('kable-table');
+  var container = $('.kable-table');
+  container.each(function() {
+
+    // move the caption out of the table
+    var table = $(this).children('table');
+    var caption = table.children('caption').detach();
+    caption.insertBefore($(this)).css('display', 'inherit');
+  });
+});
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeSourceEmbed("CAT1.Rmd");
+  window.initializeCodeFolding("show" === "show");
+});
+</script>
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

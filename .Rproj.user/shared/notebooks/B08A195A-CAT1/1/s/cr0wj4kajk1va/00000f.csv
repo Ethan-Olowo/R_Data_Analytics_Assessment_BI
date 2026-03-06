@@ -1,0 +1,16 @@
+"0","summary(branch_orders)"
+"1","     Month                 BranchCounty  TotalRevenue       NumberOfOrders  
+ Min.   :2021-01-01   Kisumu     :46    Min.   :    16.84   Min.   :  1.00  
+ 1st Qu.:2022-05-01   Mombasa    :48    1st Qu.:  1039.57   1st Qu.:  4.00  
+ Median :2023-05-01   Nairobi    :53    Median :  2950.40   Median :  8.00  
+ Mean   :2023-04-28   Nakuru     :48    Mean   :  9982.73   Mean   : 27.93  
+ 3rd Qu.:2024-05-01   Nyeri      :49    3rd Qu.:  6795.30   3rd Qu.: 17.00  
+ Max.   :2025-05-01   Uasin Gishu:49    Max.   :191877.70   Max.   :424.00  
+ AvgOrderValue    
+ Min.   :  16.84  
+ 1st Qu.: 245.94  
+ Median : 317.60  
+ Mean   : 349.46  
+ 3rd Qu.: 407.84  
+ Max.   :3176.72  
+"

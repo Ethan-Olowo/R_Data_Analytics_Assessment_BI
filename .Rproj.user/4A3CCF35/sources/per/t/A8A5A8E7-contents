@@ -1,0 +1,284 @@
+---
+title: "CAT 1 Notebook"
+author: "152894"
+date: "`r Sys.Date()`" 
+output: 
+  pdf_document: 
+    toc: true
+    toc_depth: 4
+    number_sections: true
+    fig_height: 6
+    fig_crop: false
+    keep_tex: true
+    latex_engine: xelatex
+  html_notebook: 
+    toc: true 
+    toc_depth: 4 
+    number_sections: true 
+    fig_width: 6 
+    self_contained: false 
+  word_document: 
+    toc: true 
+    toc_depth: 4 
+    number_sections: true 
+    fig_width: 6 
+    keep_md: true 
+  html_document: 
+    toc: true
+    toc_depth: 4
+    number_sections: true
+    fig_width: 6
+    fig_height: 6
+    self_contained: false
+    keep_md: true
+---
+
+**Installing Packages**
+
+```{r install_packages,echo=TRUE, message=FALSE, warning=FALSE}
+if (!"pacman" %in% installed.packages()[, "Package"]) { 
+install.packages("pacman", dependencies = TRUE) 
+library("pacman", character.only = TRUE) 
+} 
+pacman::p_load("here") 
+knitr::opts_knit$set(root.dir = here::here()) 
+```
+
+# Load Data Set
+
+```{r load_data, echo=TRUE, message=FALSE, warning=FALSE}
+pacman::p_load("readr") 
+branch_orders <- read_csv("./data/branch_order_data.csv",
+                            col_types = cols(
+    Month = col_date(format = "%Y-%m"),
+    BranchCounty = col_factor(levels = c("Kisumu", "Mombasa", "Nairobi", "Nakuru", "Nyeri", "Uasin Gishu")),
+    TotalRevenue = col_double(),
+    NumberOfOrders = col_integer(),
+    AvgOrderValue = col_double()
+  )
+)
+head(branch_orders)
+```
+
+# Initial Exploratory Data Analysis
+
+## Measures of Frequency
+
+**Dimensions**
+
+```{r dimensions, echo=TRUE, message=FALSE, warning=FALSE}
+dim(branch_orders)
+```
+
+**Data Types**
+
+```{r data_types, echo=TRUE, message=FALSE, warning=FALSE}
+sapply(branch_orders, class)
+```
+
+## Measures of Central Tendency
+
+```{r measures_of_central_tendancy, echo=TRUE, message=FALSE, warning=FALSE}
+summary(branch_orders)
+```
+
+## Measures of Distribution
+
+**Separating Numeric Data**
+
+```{r numeric_data, echo=TRUE, message=FALSE, warning=FALSE}
+numeric_branch_orders <- branch_orders[,c("TotalRevenue", "NumberOfOrders", "AvgOrderValue")]
+```
+
+### Standard Deviation
+
+```{r distribution_standard_deviation, echo=TRUE, message=FALSE, warning=FALSE}
+sapply(numeric_branch_orders[,], sd)
+```
+
+### Kurtosis
+
+```{r distribution_kurtosis, echo=TRUE, message=FALSE, warning=FALSE}
+pacman::p_load("e1071")
+sapply(numeric_branch_orders, kurtosis, type = 2)
+```
+
+### Skewness
+
+```{r distribution_skewness, echo=TRUE, message=FALSE, warning=FALSE}
+sapply(numeric_branch_orders, skewness, type = 2)
+```
+
+## Measures of Relationship
+
+### Correlation
+
+```{r distribution_correlation, echo=TRUE, message=FALSE, warning=FALSE}
+cor(numeric_branch_orders, method = "spearman")
+```
+
+## Basic Visualizations
+
+### Histogram
+
+```{r visualization_histogram, echo=TRUE, fig.width=6, message=FALSE, warning=FALSE}
+par(mfrow = c(1,3))
+for (i in 1:3){
+  if (is.numeric(numeric_branch_orders[[i]])){
+    hist(numeric_branch_orders[[i]], 
+         main = names(numeric_branch_orders)[i], 
+         xlab = names(numeric_branch_orders)[i])
+  }else{
+    message(paste("Column", names(numeric_branch_orders)[i], "is not numeric and will be skipped."))
+  }
+}
+
+```
+
+### Box and Whisker Plot
+
+```{r visualization_boxplot, echo=TRUE, fig.width=6, message=FALSE, warning=FALSE}
+par(mfrow = c(1,3))
+for (i in 1:3){
+  if (is.numeric(numeric_branch_orders[[i]])){
+    boxplot(numeric_branch_orders[[i]], main = names(numeric_branch_orders)[i])
+  }else{
+    message(paste("Column", names(numeric_branch_orders)[i], "is not numeric and will be skipped."))
+  }
+}
+
+```
+
+### Missing Map
+
+```{r missing_data_plot, echo=TRUE, fig.width=6, message=FALSE, warning=FALSE}
+pacman::p_load("Amelia")
+missmap(numeric_branch_orders, col = c("red", "grey"), legend = TRUE)
+```
+
+### Correlation Plot
+
+```{r correlation_plot, echo=TRUE, fig.width=6, message=FALSE, warning=FALSE}
+pacman::p_load("ggcorrplot")
+ggcorrplot(cor(numeric_branch_orders[,]))
+
+```
+
+### Scatter Plots
+
+```{r scatter_plot_1, echo=TRUE, fig.width=6, message=FALSE, warning=FALSE}
+pacman::p_load("corrplot")
+pairs(numeric_branch_orders$TotalRevenue ~., data = numeric_branch_orders, col = numeric_branch_orders$TotalRevenue)
+```
+
+```{r scatter_plot_2, echo=TRUE, fig.width=6, message=FALSE, warning=FALSE}
+pacman::p_load("ggplot2")
+ggplot(numeric_branch_orders,
+       aes (x = NumberOfOrders, y = TotalRevenue))+ geom_point()+ geom_smooth(method = lm)+labs(
+         title = "Relationship between Total Revenue and Number Of Orders",
+         x = "Purchase Frequency",
+         y = "Number Of Orders"
+       )
+```
+
+```{r scatter_plot_3, echo=TRUE, fig.width=6, message=FALSE, warning=FALSE}
+pacman::p_load("ggplot2")
+ggplot(numeric_branch_orders,
+       aes (x = AvgOrderValue, y = TotalRevenue))+ geom_point()+ geom_smooth(method = lm)+labs(
+         title = "Relationship between Total Revenue and Average Order Value",
+         x = "Purchase Frequency",
+         y = "Average Order Value"
+       )
+```
+
+# Statistical Test
+
+```{r statistical_test, echo=TRUE, message=FALSE, warning=FALSE}
+mlr_test <- lm(TotalRevenue ~ NumberOfOrders+AvgOrderValue+Month , data = branch_orders)
+summary(mlr_test)
+```
+
+## Confidence Interval
+
+```{r confidence_interval, echo=TRUE, message=FALSE, warning=FALSE}
+confint(mlr_test, level = 0.95)
+```
+
+# Diagnostic Exploratory Data Analysis
+
+## Test of Linearity
+
+```{r test_of_linearity, echo=TRUE, fig.width=6, message=FALSE, warning=FALSE}
+plot(mlr_test, which = 1)
+```
+
+## Test of Independence of Errors
+
+```{r test_of_independence_of_errors, echo=TRUE, message=FALSE, warning=FALSE}
+pacman::p_load("lmtest")
+dwtest(mlr_test)
+```
+
+## Test of Normality
+
+```{r test_of_normality, echo=TRUE, fig.width=6, message=FALSE, warning=FALSE}
+plot(mlr_test, which = 2)
+```
+
+## Test of Homoscedasticity
+
+```{r test_of_homoscedasticity, echo=TRUE, fig.width=6, message=FALSE, warning=FALSE}
+plot(mlr_test, which = 3)
+```
+
+## Quantitative Validation of Assumptions
+
+```{r quantitative_validation_of_assumptions, echo=TRUE, message=FALSE, warning=FALSE}
+pacman::p_load("gvlma")
+gvlma_result <- gvlma(mlr_test)
+summary(gvlma_result)
+```
+
+## Test of Multicollinearity
+
+```{r test_of_multicollinearity, echo=TRUE, message=FALSE, warning=FALSE}
+pacman::p_load("car")
+vif(mlr_test)
+```
+
+# Interpretation of The Results
+
+## Academic Statement
+
+A multiple linear regression analysis was conducted on data from 293 observations (N = 293) to investigate whether Number of Orders, Average Order Value, and Month could significantly predict Total Revenue. The results indicate that, Number of Orders significantly predicted Total Revenue (β = 364.55, 95% CI [358.29, 370.81], SE = 3.19, *t*(289) = 114.36, *p* \< .001), as did Average Order Value (β = 3.15, 95% CI [1.69, 4.61], SE = 0.74, *t*(289) = 4.25, *p* \< .001). Month, however, did not significantly predict Total Revenue (β = 0.26, 95% CI [-0.60, 1.13], SE = 0.44, *t*(289) = 0.60, *p* = .548) (*p*\>0.05). The model explained 98.09% of the variance in Total Revenue (Multiple R² = .981, Adjusted R² = .981). The Intercept was -6440.66, 95% CI [-23265.26, 10384.04], SE = 8526.53, *t*(289) = -0.755, *p* = .451. The residual standard error was 3099, indicating a robust model. The full results are present below.
+
+| Predictor        | β        | SE      | *t*(289) | p-value | 95% CI                |
+|------------------|----------|---------|----------|---------|-----------------------|
+| (Intercept)      | -6440.66 | 8526.53 | -0.755   | .451    | [-23265.26, 10384.04] |
+| Number of Orders | 364.55   | 3.19    | 114.36   | \< .001 | [358.29, 370.81]      |
+| Avg Order Value  | 3.15     | 0.74    | 4.25     | \< .001 | [1.69, 4.61]          |
+| Month            | 0.26     | 0.44    | 0.60     | .548    | [-0.60, 1.13]         |
+
+: Regression Coefficients Predicting Total Revenue from Number of Orders, Avg Order Value, and Month
+
+Note: N = 293; SE = Standard Error; CI = Confidence Interval
+
+The Durbin-Watson statistic (DW = 2.01, p = .5061) supported the assumption of independence of residuals, and Variance Inflation Factors (VIFs) for all predictors were below 1.13, indicating no multicollinearity. These diagnostics affirm the reliability of the model.
+
+These findings indicate that while time (Month) does not significantly predict revenue, the volume and value of orders are both statistically and practically significant contributors to revenue. The very high R² value confirms that these predictors capture nearly all the explainable variation in revenue, making the model very robust.
+
+## Business Analysis
+
+The analysis reveals that Total Revenue is strongly influenced by the **Number of Orders** and the **Average Order Value**, while the month of the transaction does not appear to have a significant direct effect. This means that increasing the number of orders placed and encouraging customers to spend more per order are the most effective strategies for increasing revenue.
+
+**Reccomendation:** Focus efforts on increasing order volumes and up-selling or bundling products to improve average order value. Seasonal timing (month) may have indirect effects through customer behavior but is not a direct predictor of revenue when compared to the other two variables.
+
+## Limitations
+
+1.  **Broken Assumptions:** The global check (GVLMA) shows our model violates key rules (normality, correct link, equal error variance). This indicates the resultant p‑values and confidence intervals may be incorrect.
+
+2.  **Non‑Normal Residuals:** The Q–Q plot curves at both ends, so errors are not normally shaped, this likely skews the results.
+
+3.  **Unequal Error Spread:** The Scale–Location plot and GVLMA suggest that errors grow as predictions grow. This breaks the “equal spread” rule and can make standard errors too small.
+
+4.  **Wrong Model Shape:** GVLMA flagged the link function, meaning a straight‑line model may not fit. An alternative model may more accurately map this relationship.

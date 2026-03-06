@@ -1,0 +1,20 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuc3VtbWFyeShjbHZfZGF0YSlcbmBgYCJ9 -->
+
+```r
+summary(clv_data)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+summary(clv_data)
+```"
+"1"," purchase_frequency customer_lifetime_value
+ Min.   :-1.000     Min.   : 26.13         
+ 1st Qu.: 4.000     1st Qu.:122.04         
+ Median : 5.000     Median :148.21         
+ Mean   : 4.914     Mean   :148.25         
+ 3rd Qu.: 6.000     3rd Qu.:175.88         
+ Max.   :11.000     Max.   :262.04         
+"

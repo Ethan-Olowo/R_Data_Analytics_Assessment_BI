@@ -1,0 +1,27 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFjbWFuOjpwX2xvYWQoXCJndmxtYVwiKVxuZ3ZsbWFfcmVzdWx0cyA8LSBndmxtYShzbHJfdGVzdClcbnN1bW1hcnkoZ3ZsbWFfcmVzdWx0cylcbmBgYCJ9 -->
+
+```r
+pacman::p_load(\"gvlma\")
+gvlma_results <- gvlma(slr_test)
+summary(gvlma_results)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+pacman::p_load(\"gvlma\")
+gvlma_results <- gvlma(slr_test)
+summary(gvlma_results)
+```"
+"1","
+<!-- rnb-frame-begin eyJtZXRhZGF0YSI6eyJjbGFzc2VzIjpbImRhdGEuZnJhbWUiXSwibnJvdyI6NSwibmNvbCI6Mywic3VtbWFyeSI6eyJEZXNjcmlwdGlvbiI6WyJkZiBbNSDDlyAzXSJdfX0sInJkZiI6Ikg0c0lBQUFBQUFBQUJzVlNQVThiUVJBZCszd0JYMktFQUpIV0VtMDRDYVdKMGh4SWZFa2dDZ2dCS1VqUmVMMDRLOWE3cDl1MW5SUTBkQlJJQ0ZFaE9tajVEemhOYUlnRUJYMFFTb0ZvYUZJUzl1eGR5Ymsva0dKdjU4M01lek03Yzh2VDYyK0Q5UUFBUENqNDVtc09nTC82WVhiOEhVQWhiMEFPQ2xCTTc2OG1QTnpKQkJoSXN5WkhQaDI4M3k5UFJLZHJlSk5yNGVTcjM2cGVHdDJPOW03YkY3Y25TOUdmNzcrMjczWit1UHpvNm1kN0h3K3ZvL3ZIOXBnOHZvL09OdlRpNWk1RUR3K3J1M2REeTlIbDljelIrUnRUQndiVGZGdjQ5WlJTalhxc21SU3FqSVRRV0dPRjAvQy9oditkalMrd1RwWHQyM1BPajhnYjFJSytlTHpaQS91bktXSEtxR2FFaW9sc2hiMWliZ2d2NTdpc0lDK3ZhTlJPWTJXTHRnUlZ5dUdGUnFLbFlnNlhGcG5ZS3M4MkJFbmJ0ODZoZWFwcEloV2hWVlNhRWFhL1pkOUNPQ3BYM2ptREttb01OeFBUbVVGUEdVcWY3RTRJSUovK0lNVU1PWmRrMVdwTlhzZlBtaXFkb2s2a2U1d05HYnVYN2NXaWxxR1Y3TzMzMkY2M3lmeGZTeTlhK2dzcWFreTRSZmdjSzVSYlVLRGtpM1J2YW1FaW1LbGtvVm1Kd3BxamVWWGF0T2FBV1ZsblkyR2NNT0dXRXhpdkNyWFU2TVFESXJuemRFWUlUODk4MEhudGZnTUFBQT09In0= -->
+
+<div data-pagedtable=\"false\">
+  <script data-pagedtable-source type=\"application/json\">
+{\"columns\":[{\"label\":[\"\"],\"name\":[\"_rn_\"],\"type\":[\"\"],\"align\":[\"left\"]},{\"label\":[\"Value\"],\"name\":[1],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"p-value\"],\"name\":[2],\"type\":[\"dbl\"],\"align\":[\"right\"]},{\"label\":[\"Decision\"],\"name\":[3],\"type\":[\"chr\"],\"align\":[\"left\"]}],\"data\":[{\"1\":\"5.08942501\",\"2\":\"0.2782444\",\"3\":\"Assumptions acceptable.\",\"_rn_\":\"Global Stat\"},{\"1\":\"0.03972917\",\"2\":\"0.8420110\",\"3\":\"Assumptions acceptable.\",\"_rn_\":\"Skewness\"},{\"1\":\"3.61252485\",\"2\":\"0.0573460\",\"3\":\"Assumptions acceptable.\",\"_rn_\":\"Kurtosis\"},{\"1\":\"0.01459266\",\"2\":\"0.9038494\",\"3\":\"Assumptions acceptable.\",\"_rn_\":\"Link Function\"},{\"1\":\"1.42257833\",\"2\":\"0.2329795\",\"3\":\"Assumptions acceptable.\",\"_rn_\":\"Heteroscedasticity\"}],\"options\":{\"columns\":{\"min\":{},\"max\":[10],\"total\":[3]},\"rows\":{\"min\":[10],\"max\":[10],\"total\":[5]},\"pages\":{}}}
+  </script>
+</div>
+
+<!-- rnb-frame-end -->
+"

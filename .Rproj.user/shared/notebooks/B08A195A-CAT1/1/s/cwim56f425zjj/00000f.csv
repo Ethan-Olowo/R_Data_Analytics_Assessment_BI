@@ -1,0 +1,7 @@
+"0","pacman::p_load(""ggplot2"")"
+"0","ggplot(numeric_branch_orders,"
+"0","       aes (x = NumberOfOrders, y = TotalRevenue))+ geom_point()+ geom_smooth(method = lm)+labs("
+"0","         title = ""Relationship between Total Revenue and Number Of Orders"","
+"0","         x = ""Purchase Frequency"","
+"0","         y = ""Number Of Orders"""
+"0","       )"

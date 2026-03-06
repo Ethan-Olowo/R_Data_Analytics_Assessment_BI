@@ -1,0 +1,22 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuaWYgKCFcInBhY21hblwiICVpbiUgaW5zdGFsbGVkLnBhY2thZ2VzKClbLCBcIlBhY2thZ2VcIl0pIHsgXG5pbnN0YWxsLnBhY2thZ2VzKFwicGFjbWFuXCIsIGRlcGVuZGVuY2llcyA9IFRSVUUpIFxubGlicmFyeShcInBhY21hblwiLCBjaGFyYWN0ZXIub25seSA9IFRSVUUpIFxufSBcbnBhY21hbjo6cF9sb2FkKFwiaGVyZVwiKSBcbmtuaXRyOjpvcHRzX2tuaXQkc2V0KHJvb3QuZGlyID0gaGVyZTo6aGVyZSgpKSBcbmBgYCJ9 -->
+
+```r
+if (!\"pacman\" %in% installed.packages()[, \"Package\"]) { 
+install.packages(\"pacman\", dependencies = TRUE) 
+library(\"pacman\", character.only = TRUE) 
+} 
+pacman::p_load(\"here\") 
+knitr::opts_knit$set(root.dir = here::here()) 
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+if (!\"pacman\" %in% installed.packages()[, \"Package\"]) { 
+install.packages(\"pacman\", dependencies = TRUE) 
+library(\"pacman\", character.only = TRUE) 
+} 
+pacman::p_load(\"here\") 
+knitr::opts_knit$set(root.dir = here::here()) 
+```"

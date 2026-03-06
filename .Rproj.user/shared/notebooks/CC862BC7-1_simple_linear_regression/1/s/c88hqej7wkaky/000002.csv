@@ -1,0 +1,22 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuc3RyKGNsdl9kYXRhKVxuYGBgIn0= -->
+
+```r
+str(clv_data)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+str(clv_data)
+```"
+"1","spc_tbl_ [500 × 2] (S3: spec_tbl_df/tbl_df/tbl/data.frame)
+ $ purchase_frequency     : num [1:500] 3 7 6 2 4 8 0 4 8 3 ...
+ $ customer_lifetime_value: num [1:500] 110.3 190.2 160 94.4 133.2 ...
+ - attr(*, \"spec\")=
+  .. cols(
+  ..   purchase_frequency = col_double(),
+  ..   customer_lifetime_value = col_double()
+  .. )
+ - attr(*, \"problems\")=<externalptr> 
+"

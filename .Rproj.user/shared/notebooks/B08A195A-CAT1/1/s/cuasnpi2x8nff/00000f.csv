@@ -1,0 +1,4 @@
+"0","sapply(numeric_branch_orders, skewness, type = 2)"
+"1","  TotalRevenue NumberOfOrders  AvgOrderValue 
+      4.389305       3.818523       5.974981 
+"

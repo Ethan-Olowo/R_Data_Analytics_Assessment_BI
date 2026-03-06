@@ -1,0 +1,6 @@
+"0","cor(numeric_branch_orders, method = ""spearman"")"
+"1","               TotalRevenue NumberOfOrders AvgOrderValue
+TotalRevenue      1.0000000      0.9406825     0.4406132
+NumberOfOrders    0.9406825      1.0000000     0.1595309
+AvgOrderValue     0.4406132      0.1595309     1.0000000
+"

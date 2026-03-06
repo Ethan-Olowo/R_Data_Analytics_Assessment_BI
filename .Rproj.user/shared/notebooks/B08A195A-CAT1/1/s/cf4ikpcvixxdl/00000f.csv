@@ -1,0 +1,2 @@
+"0","pacman::p_load(""corrplot"")"
+"0","pairs(numeric_branch_orders$TotalRevenue ~., data = numeric_branch_orders, col = numeric_branch_orders$TotalRevenue)"

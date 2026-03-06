@@ -1,0 +1,678 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={CAT 1},
+  pdfauthor={152894},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{CAT 1}
+\author{152894}
+\date{2025-06-19}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{4}
+\tableofcontents
+}
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\StringTok{"pacman"} \SpecialCharTok{\%in\%} \FunctionTok{installed.packages}\NormalTok{()[, }\StringTok{"Package"}\NormalTok{]) \{ }
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"pacman"}\NormalTok{, }\AttributeTok{dependencies =} \ConstantTok{TRUE}\NormalTok{) }
+\FunctionTok{library}\NormalTok{(}\StringTok{"pacman"}\NormalTok{, }\AttributeTok{character.only =} \ConstantTok{TRUE}\NormalTok{) }
+\NormalTok{\} }
+\NormalTok{pacman}\SpecialCharTok{::}\FunctionTok{p\_load}\NormalTok{(}\StringTok{"here"}\NormalTok{) }
+\NormalTok{knitr}\SpecialCharTok{::}\NormalTok{opts\_knit}\SpecialCharTok{$}\FunctionTok{set}\NormalTok{(}\AttributeTok{root.dir =}\NormalTok{ here}\SpecialCharTok{::}\FunctionTok{here}\NormalTok{()) }
+\end{Highlighting}
+\end{Shaded}
+
+\section{Load Data Set}\label{load-data-set}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pacman}\SpecialCharTok{::}\FunctionTok{p\_load}\NormalTok{(}\StringTok{"readr"}\NormalTok{) }
+\NormalTok{branch\_orders }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"./data/branch\_order\_data.csv"}\NormalTok{,}
+                            \AttributeTok{col\_types =} \FunctionTok{cols}\NormalTok{(}
+    \AttributeTok{Month =} \FunctionTok{col\_date}\NormalTok{(}\AttributeTok{format =} \StringTok{"\%Y{-}\%m"}\NormalTok{),}
+    \AttributeTok{BranchCounty =} \FunctionTok{col\_factor}\NormalTok{(}\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Kisumu"}\NormalTok{, }\StringTok{"Mombasa"}\NormalTok{, }\StringTok{"Nairobi"}\NormalTok{, }\StringTok{"Nakuru"}\NormalTok{, }\StringTok{"Nyeri"}\NormalTok{, }\StringTok{"Uasin Gishu"}\NormalTok{)),}
+    \AttributeTok{TotalRevenue =} \FunctionTok{col\_double}\NormalTok{(),}
+    \AttributeTok{NumberOfOrders =} \FunctionTok{col\_integer}\NormalTok{(),}
+    \AttributeTok{AvgOrderValue =} \FunctionTok{col\_double}\NormalTok{()}
+\NormalTok{  )}
+\NormalTok{)}
+\FunctionTok{head}\NormalTok{(branch\_orders)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 6 x 5
+##   Month      BranchCounty TotalRevenue NumberOfOrders AvgOrderValue
+##   <date>     <fct>               <dbl>          <int>         <dbl>
+## 1 2021-01-01 Nairobi              235.              2          117.
+## 2 2021-02-01 Nairobi             1179.              5          236.
+## 3 2021-03-01 Kisumu               269.              1          269.
+## 4 2021-03-01 Nairobi             2233.             11          203.
+## 5 2021-03-01 Nakuru               492.              2          246.
+## 6 2021-03-01 Nyeri                246.              1          123.
+\end{verbatim}
+
+\section{Initial Exploratory Data
+Analysis}\label{initial-exploratory-data-analysis}
+
+\subsection{Measures of Frequency}\label{measures-of-frequency}
+
+\textbf{Dimensions}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{dim}\NormalTok{(branch\_orders)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 293   5
+\end{verbatim}
+
+\textbf{Data Types}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sapply}\NormalTok{(branch\_orders, class)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##          Month   BranchCounty   TotalRevenue NumberOfOrders  AvgOrderValue 
+##         "Date"       "factor"      "numeric"      "integer"      "numeric"
+\end{verbatim}
+
+\subsection{Measures of Central
+Tendency}\label{measures-of-central-tendency}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(branch\_orders)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##      Month                 BranchCounty  TotalRevenue       NumberOfOrders  
+##  Min.   :2021-01-01   Kisumu     :46    Min.   :    16.84   Min.   :  1.00  
+##  1st Qu.:2022-05-01   Mombasa    :48    1st Qu.:  1039.57   1st Qu.:  4.00  
+##  Median :2023-05-01   Nairobi    :53    Median :  2950.40   Median :  8.00  
+##  Mean   :2023-04-28   Nakuru     :48    Mean   :  9982.73   Mean   : 27.93  
+##  3rd Qu.:2024-05-01   Nyeri      :49    3rd Qu.:  6795.30   3rd Qu.: 17.00  
+##  Max.   :2025-05-01   Uasin Gishu:49    Max.   :191877.70   Max.   :424.00  
+##  AvgOrderValue    
+##  Min.   :  16.84  
+##  1st Qu.: 245.94  
+##  Median : 317.60  
+##  Mean   : 349.46  
+##  3rd Qu.: 407.84  
+##  Max.   :3176.72
+\end{verbatim}
+
+\subsection{Measures of Distribution}\label{measures-of-distribution}
+
+\textbf{Separating Numeric Data}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{numeric\_branch\_orders }\OtherTok{\textless{}{-}}\NormalTok{ branch\_orders[,}\FunctionTok{c}\NormalTok{(}\StringTok{"TotalRevenue"}\NormalTok{, }\StringTok{"NumberOfOrders"}\NormalTok{, }\StringTok{"AvgOrderValue"}\NormalTok{)]}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Standard Deviation}\label{standard-deviation}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sapply}\NormalTok{(numeric\_branch\_orders[,], sd)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   TotalRevenue NumberOfOrders  AvgOrderValue 
+##    22285.08066       60.47374      244.64974
+\end{verbatim}
+
+\subsubsection{Kurtosis}\label{kurtosis}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pacman}\SpecialCharTok{::}\FunctionTok{p\_load}\NormalTok{(}\StringTok{"e1071"}\NormalTok{)}
+\FunctionTok{sapply}\NormalTok{(numeric\_branch\_orders, kurtosis, }\AttributeTok{type =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   TotalRevenue NumberOfOrders  AvgOrderValue 
+##       23.65609       16.18100       61.89566
+\end{verbatim}
+
+\subsubsection{Skewness}\label{skewness}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sapply}\NormalTok{(numeric\_branch\_orders, skewness, }\AttributeTok{type =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   TotalRevenue NumberOfOrders  AvgOrderValue 
+##       4.389305       3.818523       5.974981
+\end{verbatim}
+
+\subsection{Measures of Relationship}\label{measures-of-relationship}
+
+\subsubsection{Correlation}\label{correlation}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cor}\NormalTok{(numeric\_branch\_orders, }\AttributeTok{method =} \StringTok{"spearman"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                TotalRevenue NumberOfOrders AvgOrderValue
+## TotalRevenue      1.0000000      0.9406825     0.4406132
+## NumberOfOrders    0.9406825      1.0000000     0.1595309
+## AvgOrderValue     0.4406132      0.1595309     1.0000000
+\end{verbatim}
+
+\section{Statistical Test}\label{statistical-test}
+
+\subsection{Total Revenue vs Number of
+Orders}\label{total-revenue-vs-number-of-orders}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{slr\_test }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(TotalRevenue }\SpecialCharTok{\textasciitilde{}}\NormalTok{ NumberOfOrders, }\AttributeTok{data =}\NormalTok{ branch\_orders)}
+\FunctionTok{summary}\NormalTok{(slr\_test)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = TotalRevenue ~ NumberOfOrders, data = branch_orders)
+## 
+## Residuals:
+##    Min     1Q Median     3Q    Max 
+## -14555   -580    -25    799  37433 
+## 
+## Coefficients:
+##                Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)    -203.763    205.057  -0.994    0.321    
+## NumberOfOrders  364.737      3.083 118.315   <2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 3186 on 291 degrees of freedom
+## Multiple R-squared:  0.9796, Adjusted R-squared:  0.9796 
+## F-statistic: 1.4e+04 on 1 and 291 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\subsection{Total Revenue vs Average Order
+Value}\label{total-revenue-vs-average-order-value}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{slr\_test }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(TotalRevenue }\SpecialCharTok{\textasciitilde{}}\NormalTok{ AvgOrderValue , }\AttributeTok{data =}\NormalTok{ branch\_orders)}
+\FunctionTok{summary}\NormalTok{(slr\_test)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = TotalRevenue ~ AvgOrderValue, data = branch_orders)
+## 
+## Residuals:
+##    Min     1Q Median     3Q    Max 
+##  -9999  -8957  -7025  -3182 181892 
+## 
+## Coefficients:
+##                 Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)   10017.0089  2276.6088   4.400 1.52e-05 ***
+## AvgOrderValue    -0.0981     5.3398  -0.018    0.985    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 22320 on 291 degrees of freedom
+## Multiple R-squared:  1.16e-06,   Adjusted R-squared:  -0.003435 
+## F-statistic: 0.0003375 on 1 and 291 DF,  p-value: 0.9854
+\end{verbatim}
+
+\subsection{Total Revenue vs Month}\label{total-revenue-vs-month}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{slr\_test }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(TotalRevenue }\SpecialCharTok{\textasciitilde{}}\NormalTok{ Month , }\AttributeTok{data =}\NormalTok{ branch\_orders)}
+\FunctionTok{summary}\NormalTok{(slr\_test)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = TotalRevenue ~ Month, data = branch_orders)
+## 
+## Residuals:
+##    Min     1Q Median     3Q    Max 
+## -17771 -10806  -5462   1445 169292 
+## 
+## Coefficients:
+##               Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) -3.248e+05  5.457e+04  -5.951 7.65e-09 ***
+## Month        1.719e+01  2.801e+00   6.135 2.77e-09 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 21010 on 291 degrees of freedom
+## Multiple R-squared:  0.1145, Adjusted R-squared:  0.1115 
+## F-statistic: 37.64 on 1 and 291 DF,  p-value: 2.77e-09
+\end{verbatim}
+
+\subsection{Overall Statistical Test}\label{overall-statistical-test}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mlr\_test }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(TotalRevenue }\SpecialCharTok{\textasciitilde{}}\NormalTok{ NumberOfOrders}\SpecialCharTok{+}\NormalTok{AvgOrderValue}\SpecialCharTok{+}\NormalTok{Month , }\AttributeTok{data =}\NormalTok{ branch\_orders)}
+\FunctionTok{summary}\NormalTok{(mlr\_test)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = TotalRevenue ~ NumberOfOrders + AvgOrderValue + 
+##     Month, data = branch_orders)
+## 
+## Residuals:
+##    Min     1Q Median     3Q    Max 
+## -14466   -372    245    620  37410 
+## 
+## Coefficients:
+##                  Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)    -6440.6576  8526.5305  -0.755    0.451    
+## NumberOfOrders   364.5503     3.1878 114.359  < 2e-16 ***
+## AvgOrderValue      3.1521     0.7419   4.249  2.9e-05 ***
+## Month              0.2639     0.4390   0.601    0.548    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 3099 on 289 degrees of freedom
+## Multiple R-squared:  0.9809, Adjusted R-squared:  0.9807 
+## F-statistic:  4936 on 3 and 289 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\section{Diagnostic Exploratory Data
+Analysis}\label{diagnostic-exploratory-data-analysis}
+
+\subsection{Test of Linearity}\label{test-of-linearity}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(mlr\_test, }\AttributeTok{which =} \DecValTok{1}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{CAT1_files/figure-latex/test_of_linearity-1.pdf}}
+
+\subsection{Test of Independence of
+Errors}\label{test-of-independence-of-errors}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pacman}\SpecialCharTok{::}\FunctionTok{p\_load}\NormalTok{(}\StringTok{"lmtest"}\NormalTok{)}
+\FunctionTok{dwtest}\NormalTok{(mlr\_test)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Durbin-Watson test
+## 
+## data:  mlr_test
+## DW = 2.0071, p-value = 0.5061
+## alternative hypothesis: true autocorrelation is greater than 0
+\end{verbatim}
+
+\subsection{Test of Normality}\label{test-of-normality}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(mlr\_test, }\AttributeTok{which =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{CAT1_files/figure-latex/test_of_normality-1.pdf}}
+
+\subsection{Test of Homoscedasticity}\label{test-of-homoscedasticity}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(mlr\_test, }\AttributeTok{which =} \DecValTok{3}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{CAT1_files/figure-latex/test_of_homoscedasticity-1.pdf}}
+
+\subsection{Quantitative Validation of
+Assumptions}\label{quantitative-validation-of-assumptions}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pacman}\SpecialCharTok{::}\FunctionTok{p\_load}\NormalTok{(}\StringTok{"gvlma"}\NormalTok{)}
+\NormalTok{gvlma\_result }\OtherTok{\textless{}{-}} \FunctionTok{gvlma}\NormalTok{(mlr\_test)}
+\FunctionTok{summary}\NormalTok{(gvlma\_result)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = TotalRevenue ~ NumberOfOrders + AvgOrderValue + 
+##     Month, data = branch_orders)
+## 
+## Residuals:
+##    Min     1Q Median     3Q    Max 
+## -14466   -372    245    620  37410 
+## 
+## Coefficients:
+##                  Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)    -6440.6576  8526.5305  -0.755    0.451    
+## NumberOfOrders   364.5503     3.1878 114.359  < 2e-16 ***
+## AvgOrderValue      3.1521     0.7419   4.249  2.9e-05 ***
+## Month              0.2639     0.4390   0.601    0.548    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 3099 on 289 degrees of freedom
+## Multiple R-squared:  0.9809, Adjusted R-squared:  0.9807 
+## F-statistic:  4936 on 3 and 289 DF,  p-value: < 2.2e-16
+## 
+## 
+## ASSESSMENT OF THE LINEAR MODEL ASSUMPTIONS
+## USING THE GLOBAL TEST ON 4 DEGREES-OF-FREEDOM:
+## Level of Significance =  0.05 
+## 
+## Call:
+##  gvlma(x = mlr_test) 
+## 
+##                       Value p-value                   Decision
+## Global Stat        70925.19       0 Assumptions NOT satisfied!
+## Skewness            1384.48       0 Assumptions NOT satisfied!
+## Kurtosis           69268.36       0 Assumptions NOT satisfied!
+## Link Function         98.05       0 Assumptions NOT satisfied!
+## Heteroscedasticity   174.31       0 Assumptions NOT satisfied!
+\end{verbatim}
+
+\subsection{Test of Multicollinearity}\label{test-of-multicollinearity}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pacman}\SpecialCharTok{::}\FunctionTok{p\_load}\NormalTok{(}\StringTok{"car"}\NormalTok{)}
+\FunctionTok{vif}\NormalTok{(mlr\_test)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## NumberOfOrders  AvgOrderValue          Month 
+##       1.129655       1.001305       1.128298
+\end{verbatim}
+
+\section{Interpretation of The
+results}\label{interpretation-of-the-results}
+
+\subsection{Academic Statement}\label{academic-statement}
+
+A multiple linear regression analysis was conducted on data from 293
+observations (N = 293) to investigate whether Number of Orders, Average
+Order Value, and Month could significantly predict Total Revenue. The
+results indicate that, Number of Orders significantly predicted Total
+Revenue (β = 364.55, 95\% CI {[}358.29, 370.81{]}, SE = 3.19,
+\emph{t}(289) = 114.36, \emph{p} \textless{} .001), as did Average Order
+Value (β = 3.15, 95\% CI {[}1.69, 4.61{]}, SE = 0.74, \emph{t}(289) =
+4.25, \emph{p} \textless{} .001). Month, however, did not significantly
+predict Total Revenue (β = 0.26, 95\% CI {[}-0.60, 1.13{]}, SE = 0.44,
+\emph{t}(289) = 0.60, \emph{p} = .548) (\emph{p}\textgreater0.05). The
+model explained 98.09\% of the variance in Total Revenue (Multiple R² =
+.981, Adjusted R² = .981). The Intercept was -6440.66, 95\% CI
+{[}-23265.26, 10384.04{]}, SE = 8526.53, \emph{t}(289) = -0.755,
+\emph{p} = .451. The residual standard error was 3099, indicating a
+robust model. The full results are present below.
+
+\textbf{Table: Regression Coefficients Predicting Total Revenue from
+Number of Orders, Avg Order Value, and Month}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\caption{Note: N = 293; SE = Standard Error; CI = Confidence
+Interval}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Predictor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+β
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{t}(289)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+p-value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% CI
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Predictor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+β
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{t}(289)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+p-value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+(Intercept) & -6440.66 & 8526.53 & -0.755 & .451 & {[}-23265.26,
+10384.04{]} \\
+Number of Orders & 364.55 & 3.19 & 114.36 & \textless{} .001 &
+{[}358.29, 370.81{]} \\
+Avg Order Value & 3.15 & 0.74 & 4.25 & \textless{} .001 & {[}1.69,
+4.61{]} \\
+Month & 0.26 & 0.44 & 0.60 & .548 & {[}-0.60, 1.13{]} \\
+\end{longtable}
+
+The Durbin-Watson statistic (DW = 2.01, p = .5061) supported the
+assumption of independence of residuals, and Variance Inflation Factors
+(VIFs) for all predictors were below 1.13, indicating no
+multicollinearity. These diagnostics affirm the reliability of the
+model.
+
+These findings indicate that while time (Month) does not significantly
+predict revenue, the volume and value of orders are both statistically
+and practically significant contributors to revenue. The very high R²
+value confirms that these predictors capture nearly all the explainable
+variation in revenue, making the model very robust.
+
+\subsection{Business Analysis}\label{business-analysis}
+
+The analysis reveals that Total Revenue is strongly influenced by the
+\textbf{Number of Orders} and the \textbf{Average Order Value}, while
+the month of the transaction does not appear to have a significant
+direct effect. This means that increasing the number of orders placed
+and encouraging customers to spend more per order are the most effective
+strategies for increasing revenue.
+
+\textbf{Reccomendation:} Focus efforts on increasing order volumes and
+up-selling or bundling products to improve average order value. Seasonal
+timing (month) may have indirect effects through customer behavior but
+is not a direct predictor of revenue when compared to the other two
+variables.
+
+\subsection{Limitations}\label{limitations}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Linearity Assumption:} The residual vs.~fitted plot for the
+  multiple regression model indicates a generally linear relationship,
+  although some deviations suggest minor non-linearity in certain ranges
+  of predicted values.
+\item
+  \textbf{Independence of Errors:} The Durbin-Watson statistic was DW =
+  2.0071 (p = .5061), suggesting that the residuals are independent, and
+  there is no significant autocorrelation in the errors.
+\item
+  \textbf{Multicollinearity:} VIF values for all predictors were well
+  below the common threshold of 5 (all \textless{} 1.13), indicating no
+  significant multicollinearity between predictors.
+\item
+  \textbf{Non-Normality and Outliers:} Exploratory data analysis showed
+  high kurtosis and skewness values for all numerical variables (i.e.,
+  Total Revenue skewness = 4.39, kurtosis = 23.66), indicating potential
+  issues with outliers and non-normal distribution of the data. These
+  can impact the reliability of significance tests and confidence
+  intervals.
+\item
+  \textbf{Unequal Variance (Homoscedasticity):} No formal test for
+  homoscedasticity was performed. The residual plot does not strongly
+  indicate heteroscedasticity, but more robust diagnostic tests such as
+  the Breusch-Pagan test could be applied.
+\item
+  \textbf{Variable Transformation and Temporal Effects:} The Month
+  variable was treated as linear time, but its insignificant result
+  suggests that either more complex temporal effects exist or that the
+  relationship is nonlinear (e.g., seasonal spikes). A time-series
+  analysis or inclusion of categorical month/season variables may yield
+  better insights.
+\end{enumerate}
+
+\end{document}

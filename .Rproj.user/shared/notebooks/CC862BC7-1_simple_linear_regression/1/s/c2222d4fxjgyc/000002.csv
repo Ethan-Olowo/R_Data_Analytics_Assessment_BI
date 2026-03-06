@@ -1,0 +1,21 @@
+"1","
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGFjbWFuOjpwX2xvYWQoXCJsbXRlc3RcIilcbmR3dGVzdChzbHJfdGVzdClcbmBgYCJ9 -->
+
+```r
+pacman::p_load(\"lmtest\")
+dwtest(slr_test)
+```
+
+<!-- rnb-source-end -->
+"
+"0","```r
+pacman::p_load(\"lmtest\")
+dwtest(slr_test)
+```"
+"1","
+	Durbin-Watson test
+
+data:  slr_test
+DW = 1.9104, p-value = 0.1573
+alternative hypothesis: true autocorrelation is greater than 0
+"
